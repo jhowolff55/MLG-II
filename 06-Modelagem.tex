@@ -1,0 +1,757 @@
+% ============================================================
+% CAPÍTULO 07 — DIAGNÓSTICO E AVALIAÇÃO DO MODELO
+% Projeto PNAD Contínua — Modelo Linear Generalizado (MLG)
+% Arquivo destinado a: 07-Diagnostico-Modelo.tex
+% ============================================================
+
+\chapter{Diagnóstico e Avaliação do Modelo}
+\label{cap:diagnostico-modelo}
+
+\section{Apresentação e finalidade do diagnóstico}
+
+Este capítulo apresenta o percurso de construção, estimação e avaliação do
+Modelo Linear Generalizado (MLG) utilizado para investigar a vulnerabilidade
+econômica dos trabalhadores ocupados no Brasil. A finalidade não é apenas
+apresentar um ajuste estatístico, mas documentar como o problema econômico
+foi traduzido em uma variável de resposta, como a estrutura da Pesquisa
+Nacional por Amostra de Domicílios Contínua (PNAD Contínua) foi incorporada
+à estimação e quais evidências foram utilizadas para avaliar o desempenho
+do modelo.
+
+A estratégia adotada parte de uma definição operacional de vulnerabilidade
+baseada no rendimento mensal individual do trabalho. Em seguida, estima-se
+a probabilidade de um trabalhador apresentar rendimento de até 1,5 salário
+mínimo vigente no respectivo ano, considerando características
+sociodemográficas, educacionais, ocupacionais e de jornada de trabalho.
+A análise utiliza os dados de 2023, 2024 e 2025 e respeita o desenho amostral
+complexo da pesquisa.
+
+O modelo deve ser compreendido como instrumento de diagnóstico e
+classificação estatística. Ele identifica associações entre características
+dos trabalhadores e a condição de vulnerabilidade definida neste estudo.
+Não foi concebido para estimar causalidade, nem para prever diretamente o
+valor da renda individual. Sua resposta é uma probabilidade estimada de
+pertencimento à categoria definida como vulnerável.
+
+A exposição está organizada em sequência: definição do desfecho;
+constituição da população analítica; incorporação do desenho amostral;
+especificação do MLG; avaliação dos termos não lineares; diagnósticos de
+ajuste e calibração; e validação temporal. A interpretação econômica
+detalhada dos coeficientes e a apresentação da ferramenta de classificação
+em perfis são desenvolvidas no Capítulo~\ref{cap:resultados}.
+
+\section{Definição operacional da vulnerabilidade econômica}
+
+\subsection{Fundamentação do critério de 1,5 salário mínimo}
+
+A vulnerabilidade econômica é um fenômeno multidimensional. Neste trabalho,
+ela é operacionalizada por um critério objetivo de rendimento individual
+do trabalho: considera-se vulnerável o trabalhador ocupado cujo rendimento
+mensal individual seja igual ou inferior a 1,5 salário mínimo vigente no
+ano de referência.
+
+A escolha desse limite estabelece uma regra transparente e comparável
+entre os anos analisados. Como o salário mínimo nominal se altera ao longo
+do período, a aplicação de um único valor monetário para todos os anos
+produziria uma classificação inconsistente. Por essa razão, o limite foi
+atualizado anualmente, preservando-se a mesma proporção em relação ao
+salário mínimo de cada ano.
+
+\begin{table}[htbp]
+\centering
+\caption{Limite anual de rendimento utilizado na definição de vulnerabilidade}
+\label{tab:limite-vulnerabilidade}
+\begin{tabular}{lrrr}
+\toprule
+Ano & Salário mínimo (R\$) & Fator & Limite de 1,5 salário mínimo (R\$) \\
+\midrule
+2023 & 1.320,00 & 1,5 & 1.980,00 \\
+2024 & 1.412,00 & 1,5 & 2.118,00 \\
+2025 & 1.518,00 & 1,5 & 2.277,00 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria, com base nos valores do salário mínimo adotados na construção da variável de resposta.}
+\end{table}
+
+A variável de rendimento utilizada foi o rendimento mensal individual do
+trabalho, identificado na base pela variável \texttt{VD4020}. A classificação
+foi construída da seguinte forma:
+
+\begin{equation}
+V_i =
+\begin{cases}
+1, & \text{se } R_i \leq 1{,}5\,SM_{a(i)},\\
+0, & \text{se } R_i > 1{,}5\,SM_{a(i)},
+\end{cases}
+\label{eq:variavel-vulnerabilidade}
+\end{equation}
+
+em que \(V_i\) representa a condição de vulnerabilidade do indivíduo \(i\),
+\(R_i\) é seu rendimento mensal individual do trabalho e \(SM_{a(i)}\)
+corresponde ao salário mínimo vigente no ano da observação.
+
+Os registros com rendimento igual a zero foram mantidos e classificados
+como vulneráveis, pois satisfazem o critério operacional estabelecido.
+Essa decisão evita excluir justamente observações que podem representar
+situações de fragilidade econômica entre pessoas classificadas como
+ocupadas.
+
+É importante delimitar o alcance dessa medida. O indicador não equivale
+à renda domiciliar per capita, não considera diretamente a composição
+familiar, transferências de renda, patrimônio ou custo de vida regional.
+Portanto, ao longo do relatório, a expressão ``vulnerabilidade econômica''
+deve ser interpretada conforme a definição operacional adotada: rendimento
+individual do trabalho de até 1,5 salário mínimo.
+
+\subsection{Por que o rendimento não foi utilizado como variável explicativa}
+
+O rendimento \texttt{VD4020} é utilizado para construir a variável resposta.
+Por esse motivo, não foi incluído entre as variáveis explicativas do modelo.
+Sua inclusão produziria vazamento de informação (\textit{data leakage}),
+uma vez que o preditor conteria diretamente a informação que determina a
+classificação que se pretende estimar.
+
+A separação entre variável resposta e variáveis explicativas é essencial
+para que o modelo investigue quais características observáveis estão
+associadas à condição definida, sem reproduzir mecanicamente a regra de
+classificação por meio da própria renda.
+
+\section{População analítica e preparação dos dados}
+
+\subsection{População de interesse e unidade de análise}
+
+A população de interesse é formada por pessoas ocupadas com rendimento
+individual do trabalho informado, observadas na PNAD Contínua nos anos de
+2023, 2024 e 2025. A unidade de análise é o trabalhador observado na
+pesquisa. A base bruta utilizada na etapa de preparação continha
+aproximadamente 1.441.034 registros e 227 variáveis. Após a seleção da
+população e das variáveis necessárias à análise, foram obtidas 625.186
+observações completas para o conjunto analítico.
+
+A distribuição anual da amostra analítica foi:
+
+\begin{table}[htbp]
+\centering
+\caption{Composição anual da amostra analítica}
+\label{tab:amostra-anual}
+\begin{tabular}{lr}
+\toprule
+Ano & Número de observações \\
+\midrule
+2023 & 200.433 \\
+2024 & 204.334 \\
+2025 & 220.419 \\
+\midrule
+Total & 625.186 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria, a partir da base analítica da PNAD Contínua.}
+\end{table}
+
+A seleção de registros completos nas variáveis utilizadas resultou em
+625.186 observações sem valores ausentes no conjunto analítico. Essa
+quantidade corresponde ao número de observações da amostra utilizada e
+não ao total de trabalhadores representados na população brasileira.
+As estimativas populacionais são obtidas por meio dos pesos amostrais.
+
+\subsection{Variáveis consideradas}
+
+O conjunto explicativo foi definido para representar dimensões
+sociodemográficas, educacionais e ocupacionais relevantes para a
+investigação. Foram utilizadas as seguintes variáveis da PNAD Contínua:
+
+\begin{table}[htbp]
+\centering
+\caption{Variáveis utilizadas na construção do modelo}
+\label{tab:variaveis-modelo}
+\begin{tabular}{p{2.2cm}p{4.0cm}p{7.0cm}}
+\toprule
+Identificação & Dimensão & Utilização na análise \\
+\midrule
+\texttt{V2007} & Sexo & Característica sociodemográfica. \\
+\texttt{V2009} & Idade & Variável quantitativa; também foi utilizado seu termo quadrático. \\
+\texttt{V2010} & Cor ou raça & Característica sociodemográfica. \\
+\texttt{VD3004} & Escolaridade & Nível de instrução. \\
+\texttt{VD4009} & Posição na ocupação & Inserção ocupacional do trabalhador. \\
+\texttt{VD4031} & Jornada habitual & Horas habitualmente trabalhadas; também foi utilizado seu termo quadrático. \\
+\texttt{Ano} & Ano de referência & Controle das diferenças entre 2023, 2024 e 2025 na estimação principal. \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria, conforme as variáveis selecionadas na base da PNAD Contínua.}
+\end{table}
+
+Na base de modelagem, idade e jornada foram tratadas como variáveis
+quantitativas. As variáveis categóricas foram mantidas em suas categorias
+de análise, permitindo estimar diferenças em relação às respectivas
+categorias de referência. A renda não integrou o conjunto de preditores,
+conforme a justificativa apresentada anteriormente.
+
+\section{Incorporação do desenho amostral complexo}
+
+\subsection{Justificativa metodológica}
+
+A PNAD Contínua utiliza um plano amostral complexo, que envolve estratificação,
+conglomerados e pesos de expansão. Assim, a estimação não deve tratar a
+amostra como se tivesse sido obtida por amostragem aleatória simples.
+Ignorar o desenho pode afetar tanto as estimativas pontuais quanto,
+especialmente, os erros-padrão, intervalos de confiança e testes de
+significância.
+
+Para incorporar a estrutura da pesquisa, foram utilizados:
+
+\begin{itemize}
+    \item \texttt{V1028}: peso individual de expansão;
+    \item \texttt{UPA}: unidade primária de amostragem;
+    \item \texttt{Estrato}: estrato amostral.
+\end{itemize}
+
+Como a análise reúne anos distintos, foram construídos identificadores
+compostos por ano para as unidades primárias e para os estratos
+(\texttt{upa\_ano} e \texttt{estrato\_ano}). Essa identificação evita que
+códigos que se repetem em anos diferentes sejam interpretados como uma
+mesma unidade amostral.
+
+O desenho foi especificado com conglomerados, estratos, pesos e a opção
+\texttt{nest = TRUE}. Também foi adotado o ajuste
+\texttt{survey.lonely.psu = "adjust"} para lidar com estratos que apresentam
+uma única unidade primária na amostra, conforme a configuração utilizada
+na análise.
+
+\subsection{Consequências para a interpretação}
+
+As estimativas produzidas pelo modelo e pelas análises descritivas
+ponderadas procuram representar a população-alvo, e não apenas a composição
+bruta da amostra. Os testes de Wald e os erros-padrão apresentados neste
+capítulo são obtidos considerando o desenho amostral especificado.
+
+A soma dos pesos em diferentes anos deve ser interpretada com cuidado.
+Quando se agregam os anos de 2023 a 2025, os totais representam uma medida
+acumulada de população-ano. Não representam uma contagem de pessoas únicas
+ao longo de todo o período, pois uma mesma pessoa pode estar representada
+em mais de um ano.
+
+\section{Fundamentação e especificação do Modelo Linear Generalizado}
+
+\subsection{Adequação do modelo logístico}
+
+A variável resposta \(V_i\) é binária, assumindo os valores zero e um.
+Nesse contexto, a regressão logística é adequada porque modela a
+probabilidade de ocorrência de uma condição, mantendo os valores estimados
+no intervalo entre zero e um.
+
+No enquadramento dos Modelos Lineares Generalizados, a resposta é
+representada por uma distribuição da família binomial, enquanto a função
+de ligação logit relaciona a média condicional da resposta ao preditor
+linear. Seja
+
+\[
+p_i = P(V_i=1\mid\mathbf{x}_i),
+\]
+
+a probabilidade condicional de vulnerabilidade para o indivíduo \(i\).
+A função de ligação logit é definida por:
+
+\begin{equation}
+\operatorname{logit}(p_i)
+=
+\log\left(\frac{p_i}{1-p_i}\right).
+\label{eq:funcao-logit}
+\end{equation}
+
+A transformação expressa a probabilidade em termos de logaritmo das
+chances (\textit{odds}). A função inversa permite recuperar a probabilidade:
+
+\begin{equation}
+p_i =
+\frac{\exp(\eta_i)}{1+\exp(\eta_i)}
+=
+\frac{1}{1+\exp(-\eta_i)},
+\label{eq:inversa-logit}
+\end{equation}
+
+em que \(\eta_i\) é o preditor linear. Essa formulação é apropriada para
+uma resposta binária e evita as limitações de um modelo linear comum,
+cujas previsões poderiam ultrapassar os limites de zero e um.
+
+\subsection{Especificação do preditor linear}
+
+A especificação principal incluiu sexo, idade, idade ao quadrado, cor ou
+raça, escolaridade, posição na ocupação, jornada habitual, jornada ao
+quadrado e ano. Em notação geral:
+
+\begin{align}
+\eta_i =\;& \beta_0
++ \boldsymbol{\beta}_1^\top \mathbf{Sexo}_i
++ \beta_2 Idade_i
++ \beta_3 Idade_i^2 \nonumber\\
+&+ \boldsymbol{\beta}_4^\top \mathbf{Raca}_i
++ \boldsymbol{\beta}_5^\top \mathbf{Escolaridade}_i
++ \boldsymbol{\beta}_6^\top \mathbf{Ocupacao}_i \nonumber\\
+&+ \beta_7 Jornada_i
++ \beta_8 Jornada_i^2
++ \boldsymbol{\beta}_9^\top \mathbf{Ano}_i.
+\label{eq:preditor-mlg}
+\end{align}
+
+Os vetores em negrito representam conjuntos de variáveis indicadoras
+associadas às categorias das variáveis qualitativas. Os coeficientes
+dessas variáveis são interpretados em relação às categorias de referência
+definidas na estimação.
+
+A especificação estimada foi um MLG com ligação logit e família
+quasibinomial, utilizando o desenho amostral definido anteriormente.
+A forma quadrática foi mantida para idade e jornada, permitindo representar
+relações não lineares sem introduzir uma quantidade excessiva de parâmetros.
+
+\subsection{Justificativa dos termos quadráticos}
+
+A inclusão de \(Idade_i^2\) permite que a associação entre idade e
+probabilidade de vulnerabilidade varie ao longo do ciclo de vida. Sem o
+termo quadrático, a especificação imporia uma relação linear na escala
+do logito. Com o termo adicional, a inclinação pode mudar conforme a
+idade.
+
+De forma análoga, \(Jornada_i^2\) permite que a associação entre horas
+habituais trabalhadas e vulnerabilidade não seja necessariamente
+constante em toda a distribuição da jornada.
+
+A inclusão desses termos não significa presumir previamente que a relação
+seja em formato de U ou de U invertido. A forma observada depende dos
+coeficientes estimados e deve ser examinada em conjunto. Em particular,
+não se deve interpretar isoladamente o coeficiente linear quando existe
+também o termo quadrático.
+
+\subsection{Estimação}
+
+A estimação foi realizada por meio da função \texttt{svyglm}, do pacote
+\texttt{survey}, com família quasibinomial e ligação logit. A utilização
+de \texttt{svyglm} permite ajustar o modelo considerando os pesos e a
+estrutura do desenho amostral.
+
+O modelo quadrático principal convergiu em cinco iterações. A dispersão
+estimada ficou próxima de 1, resultado compatível com a configuração
+quasibinomial observada. A convergência indica que o procedimento numérico
+alcançou uma solução para os parâmetros, mas não substitui a avaliação
+substantiva do ajuste, a análise dos resíduos ou a validação fora da
+amostra.
+
+\section{Avaliação conjunta dos termos e diagnóstico global}
+
+\subsection{Testes de Wald}
+
+A significância de conjuntos de parâmetros foi avaliada por testes de
+Wald ajustados ao desenho amostral. Para variáveis categóricas com mais
+de duas categorias, a avaliação conjunta é importante porque a relevância
+da variável não pode ser resumida pela significância de um único
+coeficiente.
+
+Foram avaliados os seguintes blocos: sexo; idade e idade ao quadrado;
+cor ou raça; escolaridade; posição na ocupação; jornada e jornada ao
+quadrado; e ano.
+
+\begin{table}[htbp]
+\centering
+\caption{Testes de Wald para os blocos de variáveis do MLG principal}
+\label{tab:wald-global}
+\begin{tabular}{lrr}
+\toprule
+Bloco de variáveis & Estatística \(F\) & Valor-p \\
+\midrule
+Sexo & 6.769 & \(<2\times10^{-16}\) \\
+Idade e idade ao quadrado & 3.087 & \(<2\times10^{-16}\) \\
+Cor ou raça & 551,4 & \(<2\times10^{-16}\) \\
+Escolaridade & 3.964 & \(<2\times10^{-16}\) \\
+Posição na ocupação & 1.200 & \(<2\times10^{-16}\) \\
+Jornada e jornada ao quadrado & 3.788 & \(<2\times10^{-16}\) \\
+Ano & 125,3 & \(<2\times10^{-16}\) \\
+\bottomrule
+\end{tabular}
+\fonte{Resultados da estimação e dos testes de Wald ajustados ao desenho amostral.}
+\end{table}
+
+Os resultados indicam evidência estatística de associação para os blocos
+avaliados. Essa evidência deve ser interpretada no contexto do tamanho
+da amostra e do desenho complexo. A significância estatística não mede,
+por si só, a importância econômica de uma variável, tampouco demonstra
+relação causal.
+
+Para idade e jornada, a avaliação conjunta é particularmente necessária:
+os dois parâmetros de cada bloco compõem uma mesma relação funcional.
+A interpretação dos efeitos estimados e das razões de chances é apresentada
+no Capítulo~\ref{cap:resultados}.
+
+\subsection{Dispersão}
+
+A dispersão estimada do modelo principal ficou próxima de 1. Na formulação
+quasibinomial, o parâmetro de dispersão permite acomodar variação residual
+além da estrutura binomial de referência. O valor observado não indicou
+um afastamento expressivo dessa referência na estimação realizada.
+
+Esse diagnóstico, entretanto, não deve ser tomado isoladamente como prova
+de adequação completa. A avaliação do modelo também considera a
+calibração, a distribuição dos resíduos e o desempenho em um período
+temporal separado.
+
+\section{Diagnóstico dos valores ajustados, calibração e resíduos}
+
+\subsection{Distribuição das probabilidades estimadas}
+
+O modelo produz, para cada observação, uma probabilidade estimada de
+vulnerabilidade. Na estimação principal, as probabilidades ajustadas
+apresentaram mínimo de aproximadamente 0,0067, mediana de 0,5612,
+média de 0,5340 e máximo de 0,9988.
+
+A amplitude observada mostra que o modelo atribui probabilidades distintas
+aos trabalhadores, em função das características incluídas no preditor.
+Esses valores não devem ser confundidos com a renda prevista. Eles
+representam a probabilidade estimada de \(V_i=1\), segundo a definição
+operacional adotada.
+
+\subsection{Calibração na amostra de estimação}
+
+A calibração avalia a proximidade entre as probabilidades estimadas e as
+frequências observadas. Uma forma de examiná-la consiste em ordenar as
+observações pelas probabilidades previstas e agrupá-las em decis. Em cada
+grupo, compara-se a proporção observada de vulnerabilidade com a
+probabilidade média estimada.
+
+Na análise principal, a prevalência ponderada observada e a média
+ponderada das probabilidades preditas ficaram próximas de 51\%. A
+calibração por decis apresentou correspondência considerada muito boa
+entre os valores observados e estimados.
+
+A proximidade entre as médias é uma evidência de calibração global.
+A comparação por decis acrescenta informação sobre a calibração ao longo
+da distribuição de risco. Ainda assim, nenhuma dessas verificações
+significa que a probabilidade de cada indivíduo esteja perfeitamente
+estimada. A calibração é uma propriedade agregada e deve ser interpretada
+junto às demais medidas de desempenho.
+
+\subsection{Resíduos de Pearson}
+
+Os resíduos de Pearson foram examinados para identificar observações com
+diferenças expressivas entre o resultado observado e o valor ajustado,
+considerando a variabilidade de referência do modelo. A distribuição
+registrada apresentou:
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo dos resíduos de Pearson do MLG principal}
+\label{tab:residuos-pearson}
+\begin{tabular}{lr}
+\toprule
+Estatística & Valor \\
+\midrule
+Mínimo & -14,893 \\
+Primeiro quartil & -0,611 \\
+Mediana & 0,238 \\
+Média & 0,052 \\
+Terceiro quartil & 0,677 \\
+Máximo & 11,326 \\
+\bottomrule
+\end{tabular}
+\fonte{Resultados do diagnóstico do MLG principal.}
+\end{table}
+
+A presença de resíduos extremos sinaliza observações que merecem atenção,
+mas não constitui justificativa automática para exclusão. Em modelos
+logísticos, não se exige normalidade dos resíduos como pressuposto
+equivalente ao da regressão linear normal. A análise deve considerar a
+natureza binária da resposta, o desenho amostral e a possibilidade de
+observações influentes ou combinações raras de características.
+
+Assim, os valores extremos foram tratados como elementos de diagnóstico,
+não como evidência suficiente para remover registros. Essa decisão
+preserva a população analítica e evita excluir casos apenas por apresentarem
+resíduos elevados.
+
+\section{Forma funcional e interpretação dos termos quadráticos}
+
+A análise dos termos quadráticos indicou que a relação estimada entre
+idade e vulnerabilidade apresenta formato em U na escala do preditor
+linear, com ponto de mínimo estimado em aproximadamente 53,44 anos.
+Esse ponto deve ser interpretado como característica da curva ajustada,
+mantidas as demais variáveis constantes, e não como uma idade universal
+a partir da qual a vulnerabilidade necessariamente aumenta para todos
+os indivíduos.
+
+Para a jornada habitual, o ponto de mínimo matemático estimado foi de
+aproximadamente 90,23 horas semanais. Esse valor se encontra em uma região
+extrema da distribuição e não deve ser interpretado como evidência de
+uma reversão econômica robusta da associação. A análise de sensibilidade
+com especificação alternativa por \textit{spline} não reproduziu de forma
+equivalente o comportamento da cauda. Por essa razão, o termo quadrático
+foi mantido na especificação principal já definida, mas a reversão na
+extremidade da jornada não é apresentada como conclusão substantiva.
+
+A distinção entre forma matemática ajustada e interpretação econômica é
+fundamental. Um ponto de mínimo ou máximo calculado a partir de uma função
+não garante que exista suporte empírico suficiente em toda a região da
+variável para sustentar uma conclusão prática.
+
+\section{Validação temporal do modelo}
+
+\subsection{Estratégia de separação entre treino e teste}
+
+Além dos diagnósticos realizados na estimação principal, foi conduzida
+uma avaliação temporal para examinar o desempenho do modelo em um ano
+não utilizado no ajuste. O treinamento reuniu os anos de 2023 e 2024,
+com 404.767 observações, enquanto o ano de 2025 foi reservado para teste,
+com 220.419 observações.
+
+Essa separação é relevante porque simula uma situação de aplicação em que
+o modelo é construído com informações de períodos anteriores e utilizado
+para classificar observações de um período posterior. A validação temporal
+é mais informativa para esse propósito do que uma divisão aleatória que
+misture observações dos mesmos anos entre treino e teste.
+
+Na especificação de validação, a variável \texttt{Ano} foi retirada do
+preditor. Como o treinamento utilizou apenas 2023 e 2024, não seria
+adequado estimar um coeficiente específico para 2025 a partir de dados
+que não continham observações desse ano. Os demais preditores foram
+mantidos. O modelo de validação convergiu em cinco iterações, com
+dispersão estimada de aproximadamente 0,9993.
+
+\subsection{Métricas de classificação}
+
+Para transformar probabilidades em classes, é necessário definir um
+ponto de corte. Para um limite \(c\), a regra de classificação é:
+
+\begin{equation}
+\widehat{V}_i(c) =
+\begin{cases}
+1, & \widehat{p}_i \geq c,\\
+0, & \widehat{p}_i < c.
+\end{cases}
+\label{eq:corte-classificacao}
+\end{equation}
+
+A escolha do corte altera o equilíbrio entre identificar trabalhadores
+vulneráveis e evitar classificar como vulneráveis aqueles que não atendem
+ao critério observado. Por isso, foram examinados diferentes pontos de
+corte, com métricas ponderadas pelo desenho amostral.
+
+\begin{table}[htbp]
+\centering
+\caption{Desempenho da validação temporal em 2025 segundo o ponto de corte}
+\label{tab:metricas-validacao}
+\begin{tabular}{lrrrrr}
+\toprule
+Corte & Sensibilidade & Especificidade & Precisão & Acurácia & F1 \\
+\midrule
+0,35 & 0,888 & 0,545 & 0,664 & 0,718 & 0,760 \\
+0,40 & 0,850 & 0,609 & 0,687 & 0,730 & 0,760 \\
+0,50 & 0,759 & 0,727 & 0,738 & 0,743 & 0,748 \\
+\bottomrule
+\end{tabular}
+\fonte{Resultados da validação temporal ponderada no ano de 2025.}
+\end{table}
+
+A sensibilidade corresponde à proporção ponderada dos vulneráveis observados
+que foram identificados pelo classificador. A especificidade representa
+a proporção ponderada dos não vulneráveis corretamente classificados.
+A precisão indica a proporção de classificados como vulneráveis que de
+fato pertencem à categoria observada. A acurácia corresponde à proporção
+ponderada de classificações corretas, e a medida F1 sintetiza precisão
+e sensibilidade por meio da média harmônica.
+
+O corte 0,35 apresentou maior sensibilidade, sendo uma alternativa quando
+a prioridade é reduzir a quantidade de vulneráveis não identificados.
+O corte 0,50 apresentou maior especificidade e maior acurácia entre os
+três limites examinados. O corte 0,40 apresentou equilíbrio operacional
+entre sensibilidade (0,850), especificidade (0,609), precisão (0,687) e
+acurácia (0,730), mantendo F1 de 0,760. Por esse motivo, foi considerado
+um candidato principal para a apresentação da classificação, sem
+desconsiderar os outros cortes como alternativas conforme a finalidade
+da aplicação.
+
+As diferenças entre os pontos de corte são descritivas. Não foram
+apresentados intervalos de confiança para a diferença entre as métricas
+de cada corte; portanto, não se deve afirmar que as diferenças observadas
+sejam estatisticamente significativas.
+
+\subsection{Discriminação: curva ROC e AUC}
+
+A capacidade de discriminação também foi avaliada pela área sob a curva
+ROC (AUC). A curva ROC relaciona a sensibilidade à taxa de falsos positivos
+para diferentes pontos de corte. A AUC resume a capacidade de ordenar
+corretamente, em termos probabilísticos, observações pertencentes às duas
+classes.
+
+Na validação temporal de 2025, a AUC ponderada foi de 0,8248. Esse
+resultado indica capacidade discriminatória relevante no conjunto de
+teste. A AUC não determina, por si só, o ponto de corte operacional,
+nem substitui a avaliação da calibração e das consequências práticas
+dos erros de classificação.
+
+\subsection{Calibração temporal em 2025}
+
+A calibração também foi examinada no conjunto de teste, por decis de
+probabilidade estimada. A tabela a seguir apresenta as proporções
+ponderadas observadas e as probabilidades médias previstas:
+
+\begin{table}[htbp]
+\centering
+\caption{Calibração por decis na validação temporal de 2025}
+\label{tab:calibracao-2025}
+\begin{tabular}{crr}
+\toprule
+Decil & Vulnerabilidade observada & Probabilidade prevista \\
+\midrule
+1  & 0,0694 & 0,0632 \\
+2  & 0,1602 & 0,1605 \\
+3  & 0,2883 & 0,2870 \\
+4  & 0,3995 & 0,4040 \\
+5  & 0,4943 & 0,5039 \\
+6  & 0,5949 & 0,5928 \\
+7  & 0,6786 & 0,6782 \\
+8  & 0,7665 & 0,7662 \\
+9  & 0,8544 & 0,8573 \\
+10 & 0,9546 & 0,9488 \\
+\bottomrule
+\end{tabular}
+\fonte{Resultados da calibração ponderada no conjunto de teste de 2025.}
+\end{table}
+
+A proximidade entre as frequências observadas e as probabilidades previstas
+ao longo dos decis constitui evidência favorável à calibração temporal.
+A prevalência ponderada observada e a média predita ficaram próximas de
+0,503. A diferença entre a média predita e a prevalência observada foi
+de 0,000171, com intervalo de confiança de 95\% de -0,003163 a 0,003504,
+incluindo zero. Portanto, não se identificou diferença global estatisticamente
+distinta de zero nessa comparação.
+
+O erro-padrão informado para o Brier foi 0,000729; para a prevalência,
+0,002482; e para a média predita, 0,001554. Esses resultados complementam
+a análise de calibração, mas não eliminam a necessidade de acompanhar
+o desempenho em novos períodos.
+
+\subsection{Limites da validação}
+
+A validação temporal utilizou 2025 como um único período futuro em relação
+ao treinamento de 2023 e 2024. Embora seja uma evidência importante de
+desempenho fora da amostra temporal de estimação, ela não equivale a uma
+validação definitiva em diferentes conjunturas econômicas. Mudanças no
+mercado de trabalho, na composição da população ocupada e nas condições
+macroeconômicas podem alterar a relação entre as características
+explicativas e a vulnerabilidade.
+
+Assim, os resultados sustentam a utilidade potencial do modelo para
+diagnóstico e classificação, mas recomendam monitoramento e reavaliação
+quando novos anos da PNAD Contínua estiverem disponíveis.
+
+\section{Integração dos diagnósticos e decisões metodológicas}
+
+A avaliação do modelo foi conduzida por um conjunto de evidências
+complementares. A convergência numérica demonstrou que a estimação foi
+concluída; os testes de Wald indicaram associação estatística dos blocos
+de variáveis; a dispersão ficou próxima de 1; a calibração na amostra
+principal apresentou correspondência entre probabilidades e frequências
+observadas; e a validação temporal mostrou capacidade discriminatória
+e calibração satisfatórias no ano de 2025.
+
+Esses elementos não devem ser interpretados isoladamente. A significância
+dos coeficientes não garante capacidade preditiva; uma AUC elevada não
+garante calibração; e uma boa calibração média não assegura acerto
+individual. A avaliação conjunta permite caracterizar de forma mais
+completa a adequação do modelo ao objetivo proposto.
+
+As principais decisões metodológicas consolidadas neste capítulo são:
+
+\begin{enumerate}
+    \item definir vulnerabilidade como rendimento mensal individual do
+    trabalho de até 1,5 salário mínimo vigente em cada ano;
+    \item manter os registros de rendimento zero como vulneráveis;
+    \item não utilizar o rendimento como preditor, evitando vazamento
+    de informação;
+    \item incorporar peso, estrato e unidade primária da PNAD Contínua
+    na estimação;
+    \item estimar um MLG logístico com termos quadráticos para idade
+    e jornada;
+    \item avaliar conjuntamente os blocos de parâmetros por testes
+    de Wald;
+    \item examinar probabilidades ajustadas, calibração e resíduos;
+    \item reservar 2025 para validação temporal, treinando o modelo
+    com 2023 e 2024;
+    \item interpretar os pontos de corte conforme o equilíbrio entre
+    sensibilidade e especificidade, sem atribuir significância
+    estatística a diferenças não testadas.
+\end{enumerate}
+
+
+\section{Rastreabilidade dos procedimentos e integração dos scripts em R}
+
+A construção do modelo foi desenvolvida de forma incremental, por etapas
+de preparação, estimação, diagnóstico, validação e classificação. Os
+scripts em R constituem o registro computacional dessas decisões e
+permitem relacionar cada resultado apresentado no relatório ao
+procedimento que o produziu.
+
+No corpo principal do trabalho, os códigos são descritos em linguagem
+metodológica e suas decisões são formalizadas por equações, tabelas e
+figuras. A reprodução integral dos scripts deve permanecer nos arquivos
+do projeto e, quando pertinente, ser organizada em apêndice técnico.
+Essa separação evita transformar a exposição científica em uma listagem
+extensa de comandos, sem perder a transparência e a possibilidade de
+reprodução.
+
+A documentação dos scripts deve preservar, para cada etapa, quatro
+informações: (i) objetivo analítico; (ii) base e variáveis utilizadas;
+(iii) procedimento estatístico executado; e (iv) arquivos de saída
+produzidos, incluindo tabelas e gráficos. Essa correspondência é
+especialmente importante para os procedimentos de construção da variável
+resposta, criação do desenho amostral, estimação do MLG quadrático,
+testes de Wald, avaliação dos resíduos, calibração e validação temporal.
+
+Os nomes e a ordem originais dos scripts devem ser mantidos na organização
+do projeto. Não se deve reconstruir um código a partir de sua descrição
+textual nem atribuir a um script resultados que não tenham sido conferidos
+em sua saída. Na revisão final, cada figura e tabela deste capítulo
+deverá ser vinculada ao script que efetivamente a gerou, com o caminho
+real do arquivo exportado. Essa prática assegura a rastreabilidade entre
+o procedimento computacional e a evidência apresentada no relatório.
+
+\section{Síntese do capítulo}
+
+O procedimento desenvolvido permitiu transformar uma definição econômica
+operacional de vulnerabilidade em um problema estatístico de classificação
+binária, estimado por MLG logístico e ajustado ao desenho amostral complexo
+da PNAD Contínua. A especificação incorporou características
+sociodemográficas, educacionais e ocupacionais, além de termos quadráticos
+para idade e jornada, de modo a permitir relações não lineares.
+
+Os diagnósticos indicaram convergência, evidência estatística para os
+blocos de variáveis e correspondência entre probabilidades estimadas e
+frequências observadas. Na validação temporal, o modelo apresentou AUC
+ponderada de 0,8248 e calibração próxima entre valores previstos e
+observados. O corte de 0,40 foi destacado como candidato operacional
+equilibrado, enquanto 0,35 e 0,50 permanecem alternativas para diferentes
+prioridades de classificação.
+
+Os resultados deste capítulo fundamentam a interpretação econômica
+desenvolvida a seguir. O Capítulo~\ref{cap:resultados} examina as razões
+de chances, as diferenças entre posições na ocupação, a distribuição
+populacional da vulnerabilidade e os três perfis de probabilidade
+construídos para transformar as estimativas do MLG em uma ferramenta
+de diagnóstico econômico.
+
+% ------------------------------------------------------------
+% NOTAS DE INTEGRAÇÃO DOS GRÁFICOS PRODUZIDOS NO R
+% ------------------------------------------------------------
+% Os gráficos devem ser inseridos a partir dos arquivos efetivamente
+% exportados pelos scripts do projeto. Não substituir por figuras
+% ilustrativas nem atribuir nomes de arquivos sem conferência.
+%
+% Na integração final, inserir neste capítulo, conforme os arquivos
+% existentes em resultados/graficos ou nas pastas de diagnóstico:
+%   (a) gráfico da forma ajustada para idade e vulnerabilidade;
+%   (b) gráfico da forma ajustada para jornada e vulnerabilidade;
+%   (c) gráfico de calibração do modelo principal;
+%   (d) gráfico de resíduos/diagnóstico, se exportado pelo script;
+%   (e) curva ROC da validação temporal de 2025;
+%   (f) gráfico de calibração por decis de 2025.
+%
+% Para cada figura, incluir legenda, fonte, referência no texto e
+% interpretação estatística e econômica. Os nomes e caminhos devem
+% corresponder exatamente aos arquivos produzidos no R.
+% ------------------------------------------------------------

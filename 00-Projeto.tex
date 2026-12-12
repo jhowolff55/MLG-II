@@ -1,0 +1,527 @@
+% ============================================================
+% 00 — PROJETO MODELO DE REGRESSÃO II
+% PLANEJAMENTO DO ESTUDO
+% ============================================================
+
+\chapter{Projeto e Planejamento do Estudo}
+
+
+% ============================================================
+% 1. DADOS DO PROJETO
+% ============================================================
+
+\section{Dados do Projeto}
+
+\begin{longtable}{>{\bfseries}p{4.2cm} p{10.5cm}}
+
+Título &
+Análise e Modelagem Estatística da Informalidade no Mercado de
+Trabalho Brasileiro com Modelos Lineares Generalizados
+\\[0.4cm]
+
+Área temática principal &
+Estatística, Modelos Lineares Generalizados e Aprendizado
+Supervisionado
+\\[0.4cm]
+
+Área de aplicação &
+Mercado de trabalho e análise socioeconômica
+\\[0.4cm]
+
+Fonte dos dados &
+Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua) --
+Instituto Brasileiro de Geografia e Estatística (IBGE)
+\\[0.4cm]
+
+Local de realização &
+Instituto de Ciências Matemáticas e de Computação --
+Universidade de São Paulo (ICMC/USP)
+\\[0.4cm]
+
+Responsável pelo projeto &
+Jhonatan Willian dos Santos
+\\[0.4cm]
+
+Disciplina &
+SME0823 -- Modelos de Regressão e Aprendizado Supervisionado II
+\\[0.4cm]
+
+Período &
+2º semestre de 2026
+\\[0.4cm]
+
+Período de estudo &
+4º trimestre de 2023 a 4º trimestre de 2025
+
+\end{longtable}
+
+
+% ============================================================
+% 2. APRESENTAÇÃO DO PROJETO
+% ============================================================
+
+\section{Apresentação do Projeto}
+
+O presente projeto propõe uma análise estatística da informalidade
+no mercado de trabalho brasileiro a partir dos microdados da
+Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua),
+produzida pelo Instituto Brasileiro de Geografia e Estatística
+(IBGE).
+
+O estudo será desenvolvido no âmbito da disciplina SME0823 --
+Modelos de Regressão e Aprendizado Supervisionado II e terá como
+abordagem principal a utilização de Modelos Lineares Generalizados
+(GLMs).
+
+A variável resposta será a condição de informalidade do indivíduo,
+classificada em duas categorias: Formal e Informal. As covariáveis
+inicialmente consideradas incluem características demográficas,
+educacionais, ocupacionais e econômicas, tais como sexo, idade,
+cor/raça, escolaridade, horas trabalhadas, renda, unidade da
+federação e ano.
+
+O estudo será conduzido de maneira progressiva, partindo da
+preparação e consolidação dos microdados e avançando para a análise
+exploratória, modelagem, diagnóstico, seleção e avaliação preditiva
+dos modelos.
+
+
+% ============================================================
+% 3. CONTEXTO E MOTIVAÇÃO
+% ============================================================
+
+\section{Contexto e Motivação}
+
+A informalidade constitui uma dimensão relevante da estrutura do
+mercado de trabalho brasileiro e pode estar associada a diferentes
+características demográficas, educacionais, ocupacionais e
+socioeconômicas.
+
+A disponibilidade dos microdados da PNAD Contínua permite investigar
+essas relações em nível individual, oferecendo uma base adequada
+para a aplicação de métodos estatísticos destinados à modelagem de
+respostas binárias.
+
+Nesse contexto, o problema apresenta uma aplicação natural dos
+Modelos Lineares Generalizados, particularmente da regressão
+logística, permitindo estimar a probabilidade de informalidade
+condicionalmente às características observadas.
+
+Além da interpretação estatística dos efeitos, o estudo permitirá
+explorar aspectos fundamentais da disciplina, como seleção de
+modelos, diagnóstico, influência, alavancagem e avaliação preditiva.
+
+
+% ============================================================
+% 4. OBJETIVO GERAL
+% ============================================================
+
+\section{Objetivo Geral}
+
+Investigar a associação entre características demográficas,
+educacionais, ocupacionais e econômicas e a probabilidade de
+informalidade no mercado de trabalho brasileiro, utilizando Modelos
+Lineares Generalizados e procedimentos de diagnóstico, seleção e
+avaliação preditiva.
+
+
+% ============================================================
+% 5. OBJETIVOS ESPECÍFICOS
+% ============================================================
+
+\section{Objetivos Específicos}
+
+O projeto busca:
+
+\begin{enumerate}
+    \item construir uma base analítica reprodutível a partir dos
+    microdados da PNAD Contínua;
+
+    \item caracterizar exploratoriamente a população estudada e a
+    distribuição da informalidade;
+
+    \item investigar associações entre a informalidade e as
+    covariáveis selecionadas;
+
+    \item especificar e ajustar Modelos Lineares Generalizados
+    adequados à natureza binária da resposta;
+
+    \item comparar diferentes especificações por critérios de ajuste
+    e seleção;
+
+    \item avaliar resíduos, influência, alavancagem e possíveis
+    observações atípicas;
+
+    \item avaliar a capacidade preditiva dos modelos;
+
+    \item interpretar os efeitos estimados por meio de medidas
+    apropriadas, como Odds Ratios;
+
+    \item discutir as limitações e a capacidade de generalização dos
+    resultados;
+
+    \item assegurar a reprodutibilidade computacional de todas as
+    etapas do estudo.
+\end{enumerate}
+
+
+% ============================================================
+% 6. QUESTÃO CENTRAL
+% ============================================================
+
+\section{Questão Central de Pesquisa}
+
+A questão central do estudo é:
+
+\begin{quote}
+\textit{
+Em que medida características demográficas, educacionais,
+ocupacionais e econômicas estão associadas à probabilidade de
+informalidade entre os trabalhadores brasileiros?
+}
+\end{quote}
+
+A investigação buscará avaliar tanto a existência dessas associações
+quanto sua magnitude e estabilidade quando as variáveis são
+consideradas conjuntamente em modelos estatísticos.
+
+
+% ============================================================
+% 7. QUESTÕES ESPECÍFICAS
+% ============================================================
+
+\section{Questões Específicas de Investigação}
+
+A partir da questão central, serão investigadas as seguintes
+questões:
+
+\begin{itemize}
+    \item Quais características estão associadas à probabilidade de
+    informalidade?
+
+    \item A escolaridade, a idade, a renda e a jornada de trabalho
+    apresentam associação com a informalidade?
+
+    \item Existem diferenças na probabilidade de informalidade
+    segundo sexo, cor/raça e unidade da federação?
+
+    \item As associações observadas permanecem após o controle
+    simultâneo pelas demais covariáveis?
+
+    \item A inclusão conjunta das variáveis melhora a capacidade
+    explicativa e preditiva do modelo?
+
+    \item Existem observações com influência desproporcional sobre
+    as estimativas?
+
+    \item Qual especificação apresenta melhor equilíbrio entre
+    ajuste, complexidade e capacidade preditiva?
+\end{itemize}
+
+
+% ============================================================
+% 8. HIPÓTESES
+% ============================================================
+
+\section{Hipóteses do Estudo}
+
+O estudo parte das seguintes hipóteses de investigação:
+
+\begin{itemize}
+    \item \textbf{H1:} características demográficas estão associadas
+    à probabilidade de informalidade;
+
+    \item \textbf{H2:} maior escolaridade está associada a diferenças
+    na probabilidade de informalidade;
+
+    \item \textbf{H3:} renda e jornada de trabalho apresentam
+    associação com a condição de informalidade;
+
+    \item \textbf{H4:} a probabilidade de informalidade difere entre
+    unidades da federação e períodos analisados;
+
+    \item \textbf{H5:} a consideração conjunta das covariáveis fornece
+    uma representação mais adequada da probabilidade de informalidade
+    do que modelos baseados em variáveis isoladas;
+
+    \item \textbf{H6:} diferentes especificações podem apresentar
+    diferenças relevantes entre qualidade de ajuste e capacidade
+    preditiva.
+\end{itemize}
+
+As hipóteses serão avaliadas empiricamente e não representam
+resultados previamente estabelecidos.
+
+
+% ============================================================
+% 9. ESCOPO
+% ============================================================
+
+\section{Escopo do Estudo}
+
+O estudo utilizará os microdados da PNAD Contínua referentes ao
+quarto trimestre dos anos de 2023, 2024 e 2025.
+
+A população analítica será composta por indivíduos ocupados com
+idade igual ou superior a 14 anos, observados segundo os critérios
+definidos no processo de tratamento dos microdados.
+
+A variável resposta será a condição de formalidade ou informalidade,
+enquanto as covariáveis inicialmente consideradas serão sexo, idade,
+cor/raça, escolaridade, horas trabalhadas, renda, unidade da
+federação e ano.
+
+O projeto terá como foco a modelagem estatística da probabilidade de
+informalidade, não pretendendo estabelecer relações causais nem
+esgotar os determinantes do fenômeno.
+
+O tratamento dos dados será separado da etapa de modelagem. O
+processo de engenharia de dados compreenderá a obtenção dos
+microdados, filtragem, construção das variáveis e consolidação da
+base. Procedimentos de diagnóstico, seleção de modelos e validação
+serão realizados posteriormente.
+
+
+% ============================================================
+% 10. ESTRUTURA ANALÍTICA
+% ============================================================
+
+\section{Estrutura Analítica do Estudo}
+
+O projeto será organizado de modo a acompanhar a estrutura de um
+artigo científico e, simultaneamente, preservar a rastreabilidade
+computacional das etapas.
+
+A análise será desenvolvida nas seguintes etapas:
+
+\begin{enumerate}
+    \item \textbf{Introdução:} contextualização do problema,
+    justificativa e objetivos;
+
+    \item \textbf{Material e Métodos:} descrição dos dados,
+    variáveis, fundamentação dos GLMs e procedimentos de seleção
+    e validação;
+
+    \item \textbf{Análise Exploratória:} caracterização da população,
+    distribuição das variáveis e investigação inicial das
+    associações;
+
+    \item \textbf{Modelagem:} ajuste dos modelos candidatos e
+    estimação dos parâmetros;
+
+    \item \textbf{Diagnóstico:} avaliação de resíduos, influência,
+    alavancagem e adequação;
+
+    \item \textbf{Seleção e Comparação:} comparação dos modelos por
+    critérios de ajuste e desempenho;
+
+    \item \textbf{Avaliação Preditiva:} análise da capacidade de
+    generalização dos modelos;
+
+    \item \textbf{Discussão e Conclusão:} interpretação dos resultados,
+    limitações e síntese das evidências.
+\end{enumerate}
+
+O código computacional será organizado de forma independente,
+permitindo reproduzir cada etapa e preservar os resultados
+intermediários.
+
+
+% ============================================================
+% 11. PRINCÍPIOS ESTATÍSTICOS
+% ============================================================
+
+\section{Princípios Estatísticos}
+
+O desenvolvimento do estudo será orientado pelos seguintes
+princípios:
+
+\begin{itemize}
+    \item \textbf{Adequação:} utilização de métodos compatíveis com
+    a natureza da variável resposta e com o objetivo do estudo;
+
+    \item \textbf{Rastreabilidade:} preservação da relação entre
+    dados originais, dados tratados e resultados analíticos;
+
+    \item \textbf{Reprodutibilidade:} documentação e automatização
+    das etapas computacionais;
+
+    \item \textbf{Diagnóstico:} avaliação sistemática das hipóteses,
+    resíduos e observações influentes;
+
+    \item \textbf{Parcimônia:} preferência por modelos que conciliem
+    qualidade de ajuste, complexidade e capacidade preditiva;
+
+    \item \textbf{Incerteza:} consideração da variabilidade associada
+    às estimativas;
+
+    \item \textbf{Transparência:} explicitação das decisões de
+    tratamento, modelagem e seleção;
+
+    \item \textbf{Associação versus causalidade:} os resultados serão
+    interpretados como associações estatísticas, salvo fundamentação
+    adicional que permita conclusões mais fortes.
+\end{itemize}
+
+
+% ============================================================
+% 12. ETAPAS DO PROJETO
+% ============================================================
+
+\section{Etapas do Projeto}
+
+O desenvolvimento do estudo seguirá o fluxo:
+
+\begin{enumerate}
+    \item definição do problema e da população de interesse;
+
+    \item obtenção e armazenamento dos microdados brutos;
+
+    \item tratamento e filtragem dos dados;
+
+    \item construção da variável resposta e das covariáveis;
+
+    \item consolidação da base analítica;
+
+    \item análise exploratória;
+
+    \item especificação dos modelos candidatos;
+
+    \item estimação dos GLMs;
+
+    \item diagnóstico dos modelos;
+
+    \item seleção e comparação das especificações;
+
+    \item avaliação da capacidade preditiva;
+
+    \item interpretação dos resultados;
+
+    \item discussão das limitações;
+
+    \item consolidação das conclusões;
+
+    \item documentação e disponibilização do código reprodutível.
+\end{enumerate}
+
+
+% ============================================================
+% 13. RESULTADOS ESPERADOS
+% ============================================================
+
+\section{Resultados Esperados}
+
+Espera-se construir uma base analítica consistente e reprodutível a
+partir dos microdados da PNAD Contínua e obter uma caracterização
+estatística da informalidade entre os indivíduos selecionados.
+
+Espera-se ainda identificar as principais associações entre as
+características individuais e a probabilidade de informalidade,
+quantificar seus efeitos por meio dos modelos estatísticos e avaliar
+a adequação das diferentes especificações consideradas.
+
+A análise deverá contemplar tanto a perspectiva inferencial quanto
+a preditiva, permitindo comparar modelos segundo ajuste, complexidade,
+diagnóstico e desempenho fora da amostra.
+
+Os resultados serão interpretados considerando suas evidências
+estatísticas, relevância prática e limitações.
+
+
+% ============================================================
+% 14. PRINCÍPIO METODOLÓGICO CENTRAL
+% ============================================================
+
+\section{Princípio Metodológico Central}
+
+O princípio metodológico central do projeto é que a escolha do
+modelo deve decorrer da compreensão do problema e dos dados, e não
+de uma especificação definida exclusivamente de forma a priori.
+
+Assim, o fluxo analítico será:
+
+\begin{center}
+\textbf{Problema}
+$\rightarrow$
+\textbf{Dados}
+$\rightarrow$
+\textbf{ETL}
+$\rightarrow$
+\textbf{Exploração}
+$\rightarrow$
+\textbf{Modelagem}
+$\rightarrow$
+\textbf{Diagnóstico}
+$\rightarrow$
+\textbf{Seleção}
+$\rightarrow$
+\textbf{Validação}
+$\rightarrow$
+\textbf{Interpretação}
+\end{center}
+
+A engenharia de dados constituirá uma etapa independente,
+responsável pela transformação dos microdados brutos em uma base
+consolidada para a análise.
+
+A base será organizada em três estágios:
+
+\begin{center}
+\textbf{RAW}
+$\rightarrow$
+\textbf{PROCESSADOS}
+$\rightarrow$
+\textbf{CONSOLIDADA}
+\end{center}
+
+A etapa RAW preservará os dados obtidos da fonte. A etapa de
+processamento realizará a seleção da população e a construção das
+variáveis analíticas. A etapa consolidada disponibilizará a base
+final para a análise exploratória e a modelagem.
+
+Procedimentos como amostragem para validação cruzada, análise de
+outliers, influência e alavancagem serão realizados somente nas
+etapas estatísticas posteriores.
+
+Para assegurar a reprodutibilidade dos procedimentos aleatorizados,
+será utilizada a semente:
+
+\[
+\mathrm{SEED}=2026.
+\]
+
+
+% ============================================================
+% 15. CONSIDERAÇÕES FINAIS
+% ============================================================
+
+\section{Considerações Finais}
+
+Este capítulo estabelece o planejamento do estudo sobre a
+informalidade no mercado de trabalho brasileiro, desenvolvido no
+âmbito da disciplina SME0823 -- Modelos de Regressão e Aprendizado
+Supervisionado II.
+
+O projeto utilizará microdados da PNAD Contínua referentes ao quarto
+trimestre de 2023, 2024 e 2025, com foco na população ocupada com
+idade igual ou superior a 14 anos.
+
+A investigação terá como variável resposta a condição de
+formalidade ou informalidade e utilizará características
+demográficas, educacionais, ocupacionais e econômicas como potenciais
+variáveis explicativas.
+
+A estratégia metodológica foi estruturada de maneira sequencial,
+separando a engenharia de dados da análise estatística. Essa
+separação permite preservar os dados brutos, documentar as
+transformações e garantir que a base utilizada nos modelos possa ser
+reproduzida.
+
+As etapas posteriores compreenderão análise exploratória, ajuste de
+GLMs, diagnóstico, seleção, comparação e avaliação preditiva,
+culminando na interpretação e discussão dos resultados.
+
+Dessa forma, o planejamento estabelece uma estrutura coerente com o
+formato de artigo científico exigido pela disciplina, preservando
+simultaneamente rigor estatístico, transparência metodológica e
+reprodutibilidade computacional.

@@ -1,0 +1,4 @@
+"variavel","q1","q3","iqr","limite_inferior","limite_superior","n_outliers","percentual_outliers"
+"idade",30,51,21,-1.5,82.5,523,0.0856474241086854
+"horas_trab",36,44,8,24,56,100571,16.4696885086704
+"renda",1320,3336,2016,-1704,6360,58428,9.56827475300626

@@ -1,0 +1,328 @@
+% CAPÍTULO 08 - RESULTADOS E DIAGNÓSTICO ECONÔMICO
+% Conferir a posição deste input no 00-Main.tex antes da compilação.
+\chapter{Resultados e Diagnóstico Econômico}
+\label{cap:resultados}
+
+\section{Apresentação dos resultados}
+
+Este capítulo interpreta os resultados do Modelo Linear Generalizado
+binomial com ligação logit e os procedimentos de diagnóstico e classificação
+aplicados à PNAD Contínua de 2023 a 2025. A vulnerabilidade foi definida
+como rendimento mensal individual do trabalho igual ou inferior a 1,5
+salário mínimo vigente em cada ano. Os totais acumulados dos três anos
+representam população-ano, e não indivíduos únicos acompanhados ao longo
+do tempo.
+
+A análise é apresentada em três níveis: associações ajustadas pelo modelo,
+distribuição da vulnerabilidade entre posições na ocupação e classificação
+dos registros em perfis de probabilidade. Essa combinação permite distinguir
+a intensidade da vulnerabilidade dentro de cada grupo da contribuição
+populacional de cada grupo para o total de trabalhadores vulneráveis.
+
+\section{Resultados do modelo logístico}
+
+\subsection{Razões de chances}
+
+Os coeficientes do modelo foram convertidos em razões de chances
+(\textit{odds ratios} -- OR). Valores superiores a 1 indicam maiores
+chances relativas de vulnerabilidade em relação à categoria de referência,
+mantidas constantes as demais variáveis. Valores inferiores a 1 indicam
+menores chances relativas. OR não é probabilidade, não representa variação
+em pontos percentuais e não deve ser interpretado como efeito causal.
+
+As categorias de referência são: homens; pessoas brancas; ensino médio
+completo ou equivalente; empregados do setor privado com carteira; e ano
+de 2023.
+
+\begin{table}[htbp]
+\centering
+\caption{Razões de chances selecionadas do modelo de vulnerabilidade}
+\label{tab:or-selecionados}
+\small
+\begin{tabular}{lrr}
+\hline
+\textbf{Característica} & \textbf{OR} & \textbf{IC 95\%}\\
+\hline
+Mulheres & 2,20 & 2,16--2,24\\
+Pessoas pretas & 1,72 & 1,67--1,78\\
+Pessoas pardas & 1,71 & 1,68--1,75\\
+Pessoas indígenas & 1,57 & 1,37--1,79\\
+Sem instrução & 3,09 & 2,86--3,34\\
+Fundamental incompleto & 2,41 & 2,34--2,47\\
+Fundamental completo & 1,50 & 1,45--1,56\\
+Médio incompleto & 1,39 & 1,34--1,44\\
+Superior incompleto & 0,538 & 0,518--0,558\\
+Superior completo & 0,165 & 0,160--0,169\\
+Privado sem carteira & 2,55 & 2,47--2,63\\
+Doméstico com carteira & 1,59 & 1,47--1,71\\
+Doméstico sem carteira & 4,08 & 3,81--4,36\\
+Público sem carteira & 1,75 & 1,68--1,83\\
+Militar ou estatutário & 0,438 & 0,421--0,456\\
+Empregador & 0,397 & 0,375--0,420\\
+Conta-própria & 1,54 & 1,50--1,58\\
+Ano 2024 (ref.: 2023) & 1,26 & 1,22--1,29\\
+Ano 2025 (ref.: 2023) & 1,12 & 1,09--1,15\\
+\hline
+\end{tabular}
+\fonte{Elaboração própria a partir do MLG estimado com o desenho amostral da PNAD Contínua.}
+\end{table}
+
+A razão de chances de 2,20 para mulheres indica chances relativas de
+vulnerabilidade superiores às dos homens, após o ajuste pelas demais
+variáveis. Pessoas pretas, pardas e indígenas também apresentaram OR
+superiores à unidade em comparação com pessoas brancas, indicando uma
+dimensão racial relevante na distribuição da vulnerabilidade.
+
+A escolaridade apresentou gradiente expressivo. Em comparação com o
+ensino médio completo, a categoria sem instrução apresentou OR de 3,09,
+enquanto o ensino fundamental incompleto apresentou OR de 2,41. Em
+sentido oposto, o ensino superior completo apresentou OR de 0,165.
+O padrão evidencia forte diferenciação estatística segundo escolaridade,
+mas não identifica isoladamente os mecanismos causais envolvidos, que
+também podem operar por meio do tipo de ocupação, da formalização e das
+oportunidades de rendimento.
+
+\subsection{Posição na ocupação}
+
+Os resultados ocupacionais apontam maior vulnerabilidade relativa entre
+trabalhadores domésticos sem carteira (OR 4,08), empregados privados sem
+carteira (OR 2,55) e trabalhadores por conta própria (OR 1,54), sempre
+em comparação com empregados privados com carteira. Empregadores e
+militares ou estatutários apresentaram OR inferiores à unidade.
+
+Esses resultados mostram que as formas de inserção no mercado de trabalho
+estão associadas a diferentes níveis de exposição à vulnerabilidade.
+Entretanto, não se deve classificar automaticamente todos os trabalhadores
+por conta própria como informais: a categoria reúne situações heterogêneas
+em autonomia, proteção, estabilidade e rendimento.
+
+A categoria de trabalhador familiar auxiliar apresentou OR de 12,7,
+mas foi estimada com apenas 89 observações amostrais e intervalo de
+confiança amplo (3,10--51,7). A estimativa deve ser tratada como instável
+e não deve sustentar, isoladamente, conclusões quantitativas fortes.
+
+\subsection{Idade e jornada: relações não lineares}
+
+Os termos linear e quadrático da idade devem ser interpretados em conjunto.
+A curva estimada apresentou ponto de mínimo aproximado em 53,44 anos,
+sugerindo relação em formato de U: a vulnerabilidade estimada diminui
+ao longo de parte da trajetória etária e volta a crescer depois desse
+ponto. Trata-se de característica da curva ajustada, não de um limite
+etário universal.
+
+Para a jornada semanal, o ponto de mínimo algébrico foi aproximadamente
+90,23 horas. Não se deve interpretar a reversão na cauda como evidência
+de que jornadas extremamente longas reduzam a vulnerabilidade. A região
+extrema possui menor representatividade e a análise de sensibilidade com
+especificação alternativa não sustentou essa interpretação. O termo
+quadrático deve ser compreendido como recurso de flexibilidade do ajuste,
+sem atribuir significado econômico robusto ao ponto extremo.
+
+\subsection{Diferenças entre os anos}
+
+Em comparação com 2023, o OR foi de 1,26 em 2024 e 1,12 em 2025.
+As estimativas indicam chances relativas superiores às de 2023,
+condicionadas às demais variáveis. O fato de o OR de 2025 ser menor
+que o de 2024 não constitui, por si só, teste direto da diferença
+entre esses dois anos. Não se deve afirmar significância estatística
+desse contraste sem testar diretamente a hipótese correspondente.
+
+\section{Diagnóstico por posição na ocupação}
+
+As taxas por posição representam a proporção estimada de vulneráveis
+dentro de cada grupo. Elas devem ser diferenciadas da participação do
+grupo no total de vulneráveis: um grupo pode ter taxa interna elevada
+e população pequena, enquanto outro pode apresentar taxa menor, mas
+contribuir com grande número de trabalhadores vulneráveis.
+
+\begin{table}[htbp]
+\centering
+\caption{População ocupada estimada e vulnerabilidade por posição na ocupação}
+\label{tab:diagnostico-posicao}
+\scriptsize
+\begin{tabular}{lrrr}
+\hline
+\textbf{Posição} & \textbf{População estimada} & \textbf{Vulneráveis} & \textbf{Taxa (\%)}\\
+\hline
+Doméstico sem carteira & 13.161.908 & 12.035.969 & 91,45\\
+Familiar auxiliar & 27.654 & 23.621 & 85,41\\
+Privado sem carteira & 40.600.058 & 29.726.804 & 73,22\\
+Doméstico com carteira & 4.209.786 & 3.035.628 & 72,11\\
+Conta-própria & 76.668.496 & 44.811.410 & 58,45\\
+Público sem carteira & 9.612.843 & 5.509.795 & 57,32\\
+Privado com carteira & 115.093.335 & 50.480.939 & 43,86\\
+Público com carteira & 4.522.469 & 1.438.901 & 31,82\\
+Empregador & 12.551.462 & 2.156.682 & 17,18\\
+Militar ou estatutário & 23.281.390 & 3.761.663 & 16,16\\
+\hline
+Total & 299.729.402 & 152.981.413 & 51,04\\
+\hline
+\end{tabular}
+\fonte{Elaboração própria com estimativas ponderadas. Os totais de 2023--2025 representam população-ano, não pessoas únicas.}
+\end{table}
+
+A taxa geral estimada foi de 51,04\%, equivalente a aproximadamente
+152,98 milhões de registros populacionais estimados no conjunto dos
+três anos. A população ocupada estimada totalizou 299,73 milhões de
+população-ano. Como os anos são somados, esses valores não representam
+indivíduos distintos: uma pessoa pode estar representada em mais de
+um ano.
+
+A maior taxa foi observada entre trabalhadores domésticos sem carteira
+(91,45\%). Também se destacaram empregados privados sem carteira
+(73,22\%) e trabalhadores domésticos com carteira (72,11\%). Esses
+resultados evidenciam elevada exposição de segmentos associados a
+condições ocupacionais mais frágeis e rendimentos mais baixos.
+
+Os trabalhadores por conta própria apresentaram taxa de 58,45\%.
+Sua importância para o diagnóstico decorre também da dimensão
+populacional: representam cerca de 25,58\% da população estimada e
+29,29\% do total de vulneráveis. Já os empregados privados com carteira
+apresentaram taxa de 43,86\%, mas, devido ao tamanho do grupo,
+representaram aproximadamente 33,00\% do total de vulneráveis.
+Portanto, a vulnerabilidade não está restrita a ocupações sem carteira
+ou sem proteção formal.
+
+A leitura econômica deve considerar simultaneamente intensidade e
+escala. As maiores taxas identificam grupos de exposição concentrada;
+a participação no total de vulneráveis identifica grupos cujo tamanho
+torna relevante uma política de alcance amplo.
+
+\section{Classificação em perfis de probabilidade}
+
+\subsection{Definição operacional}
+
+As probabilidades ajustadas foram organizadas em três perfis:
+\begin{itemize}
+  \item \textbf{Menor probabilidade:} probabilidade inferior a 0,35;
+  \item \textbf{Intermediária:} probabilidade igual ou superior a 0,35
+  e inferior a 0,50;
+  \item \textbf{Maior probabilidade:} probabilidade igual ou superior
+  a 0,50.
+\end{itemize}
+
+Os cortes são critérios operacionais de segmentação, não fronteiras
+naturais entre tipos de trabalhadores nem categorias oficiais. A
+classificação facilita a leitura e a priorização diagnóstica, mas
+não substitui a definição observada de vulnerabilidade baseada na renda.
+
+\begin{table}[htbp]
+\centering
+\caption{Perfis de probabilidade e dimensão populacional estimada}
+\label{tab:perfis-probabilidade}
+\small
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Perfil} & \textbf{População} & \textbf{Vulneráveis} & \textbf{Taxa observada} & \textbf{Prob. média}\\
+\hline
+Menor probabilidade & 95.579.707 & 16.350.546 & 17,1\% & 17,0\%\\
+Intermediária & 45.461.844 & 19.233.918 & 42,3\% & 42,7\%\\
+Maior probabilidade & 158.687.851 & 117.396.948 & 74,0\% & 74,0\%\\
+\hline
+Total & 299.729.402 & 152.981.413 & 51,04\% & --\\
+\hline
+\end{tabular}
+\fonte{Elaboração própria a partir das probabilidades ajustadas e das estimativas ponderadas.}
+\end{table}
+
+O perfil de menor probabilidade reuniu 95,58 milhões de população-ano,
+ou 31,9\% do total. Sua taxa observada foi de 17,1\%, próxima da
+probabilidade média de 17,0\%. O perfil intermediário reuniu 45,46
+milhões (15,2\%), com taxa observada de 42,3\% e probabilidade média
+de 42,7\%.
+
+O perfil de maior probabilidade reuniu 158,69 milhões de população-ano,
+equivalentes a 52,9\% do total. Nesse grupo, a taxa observada e a
+probabilidade média foram de aproximadamente 74,0\%. Mais importante,
+esse perfil concentrou 76,7\% do total de vulneráveis; os perfis
+intermediário e de menor probabilidade concentraram, respectivamente,
+12,6\% e 10,7\%.
+
+A proximidade entre a probabilidade média e a taxa observada em cada
+faixa indica coerência agregada da classificação. Não significa
+calibração individual perfeita: a concordância foi observada no nível
+dos grupos e deve ser lida junto aos diagnósticos de calibração do
+capítulo anterior.
+
+\section{Desempenho e validação temporal}
+
+A validação temporal utilizou 2023 e 2024 para estimação e reservou
+2025 para teste. A variável Ano foi retirada dessa especificação,
+pois 2025 não estava presente no conjunto de treinamento; os demais
+preditores foram mantidos. A AUC ponderada foi de 0,8248, indicando
+boa capacidade de discriminação no conjunto de teste.
+
+\begin{table}[htbp]
+\centering
+\caption{Desempenho da classificação em 2025 segundo diferentes cortes}
+\label{tab:metricas-validacao}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Corte} & \textbf{Sensibilidade} & \textbf{Especificidade} & \textbf{Precisão} & \textbf{Acurácia} & \textbf{F1}\\
+\hline
+0,35 & 0,888 & 0,545 & 0,664 & 0,718 & 0,760\\
+0,40 & 0,850 & 0,609 & 0,687 & 0,730 & 0,760\\
+0,50 & 0,759 & 0,727 & 0,738 & 0,743 & 0,748\\
+\hline
+\end{tabular}
+\fonte{Elaboração própria a partir da validação temporal ponderada no conjunto de teste de 2025.}
+\end{table}
+
+O corte 0,35 apresentou a maior sensibilidade (0,888), sendo adequado
+quando a prioridade é reduzir a quantidade de casos vulneráveis não
+identificados. Sua especificidade foi menor (0,545), o que implica
+maior quantidade relativa de classificações positivas entre os casos
+não vulneráveis.
+
+O corte 0,50 apresentou maior especificidade (0,727) e acurácia (0,743),
+mas sensibilidade menor (0,759). O corte 0,40 pode ser adotado como
+referência operacional inicial para o diagnóstico, pois combina
+sensibilidade elevada (0,850), especificidade de 0,609 e F1 de 0,760.
+O corte 0,35 permanece como alternativa para triagens mais sensíveis.
+As métricas não demonstram, por si, que as diferenças entre os cortes
+sejam estatisticamente significativas.
+
+A calibração em 2025 também foi próxima ao longo dos decis de
+probabilidade. No primeiro decil, a proporção observada foi 0,0694
+e a predita 0,0632; no décimo, foram 0,9546 e 0,9488. A prevalência
+ponderada e a média predita ficaram próximas de 0,503. A diferença
+entre a média predita e a prevalência observada foi 0,000171, com
+IC de 95\% de -0,003163 a 0,003504, incluindo zero.
+
+A evidência é promissora, mas a validação abrange apenas um ano futuro.
+Ela demonstra desempenho fora do período de estimação em 2025, não
+uma garantia de desempenho em todos os períodos, regiões ou cenários
+econômicos futuros.
+
+\section{Síntese do diagnóstico econômico}
+
+Os resultados indicam que a vulnerabilidade entre trabalhadores
+ocupados está associada a desigualdades individuais e a diferenças
+estruturais de inserção ocupacional. Escolaridade, sexo, raça/cor,
+posição na ocupação, idade, jornada e ano apresentaram evidências
+de associação global no modelo. A interpretação econômica, contudo,
+deve distinguir associação ajustada, taxa interna de vulnerabilidade
+e dimensão populacional.
+
+As maiores taxas foram observadas em grupos domésticos e em ocupações
+sem carteira. Ao mesmo tempo, grupos numerosos, como trabalhadores
+por conta própria e empregados privados com carteira, também contribuem
+de forma expressiva para o total de vulneráveis. Assim, o diagnóstico
+não deve priorizar exclusivamente as maiores taxas: deve considerar
+a intensidade do problema e o número de trabalhadores afetados.
+
+A classificação em perfis acrescenta uma dimensão operacional. O grupo
+de maior probabilidade reúne 52,9\% da população-ano e concentra 76,7\%
+dos vulneráveis estimados. Essa concentração pode orientar estudos
+complementares, monitoramento e priorização de ações. A classificação
+não deve ser utilizada como mecanismo automático de concessão ou
+negação de benefícios, nem substituir critérios administrativos ou
+avaliações individuais.
+
+Em conjunto, o modelo articula identificação de fatores associados,
+mensuração populacional e segmentação em perfis de probabilidade.
+Sua contribuição central é oferecer uma ferramenta estatística de
+diagnóstico da vulnerabilidade econômica entre ocupados. O capítulo
+seguinte apresenta as conclusões gerais, contribuições, limitações
+e possibilidades de aplicação e desenvolvimento futuro.

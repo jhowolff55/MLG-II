@@ -1,0 +1,449 @@
+% ============================================================
+% CAPÍTULO 01 — INTRODUÇÃO
+% INFORMALIDADE NO MERCADO DE TRABALHO BRASILEIRO
+% ============================================================
+
+\markboth{Introdução}{}
+
+\chapter{Introdução}
+
+A informalidade constitui uma característica relevante da estrutura
+do mercado de trabalho brasileiro, estando associada às condições de
+inserção ocupacional, à proteção trabalhista e às características
+socioeconômicas dos indivíduos. Sua ocorrência não se distribui de
+forma homogênea entre a população ocupada, podendo apresentar
+diferenças relacionadas a características demográficas, educacionais,
+regionais e ocupacionais.
+
+Do ponto de vista estatístico, a investigação desse fenômeno pode ser
+formulada como um problema de modelagem de uma variável resposta
+binária, na qual o indivíduo é classificado segundo sua condição de
+inserção formal ou informal no mercado de trabalho. Essa estrutura
+permite estudar a probabilidade de ocorrência da informalidade em
+função de um conjunto de características observadas dos indivíduos.
+
+Nesse contexto, o presente estudo utiliza microdados da
+\textbf{Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD
+Contínua)}, realizada pelo Instituto Brasileiro de Geografia e
+Estatística (IBGE), com o objetivo de investigar fatores associados à
+condição de informalidade entre pessoas ocupadas.
+
+A análise considera informações referentes aos anos de
+\textbf{2023, 2024 e 2025}, utilizando o \textbf{quarto trimestre de
+cada ano}. A utilização do mesmo trimestre nos diferentes anos busca
+estabelecer maior comparabilidade temporal entre as observações,
+reduzindo a possibilidade de que diferenças sazonais associadas ao
+trimestre de referência sejam confundidas com diferenças entre os
+anos analisados.
+
+O estudo é desenvolvido no contexto da disciplina
+\textbf{SME0823 -- Modelos de Regressão e Aprendizado Supervisionado
+II}, tendo como eixo metodológico a utilização de Modelos Lineares
+Generalizados (GLMs), com ênfase na regressão logística para uma
+variável resposta binária.
+
+% ============================================================
+% PROBLEMA DE ESTUDO
+% ============================================================
+
+\section{Problema de estudo}
+
+O problema estatístico central consiste em investigar em que medida
+características observáveis dos indivíduos estão associadas à
+probabilidade de inserção informal no mercado de trabalho.
+
+A condição de informalidade será representada por uma variável resposta
+binária, construída a partir da posição na ocupação e da existência ou
+não de vínculo formal de trabalho. Dessa forma, o estudo busca
+identificar como diferentes características individuais e ocupacionais
+se relacionam com a probabilidade de um trabalhador pertencer à
+categoria informal.
+
+A formulação desse problema como uma resposta binária torna adequada a
+utilização de modelos de regressão logística, permitindo estimar a
+probabilidade de ocorrência do evento de interesse em função de
+variáveis explicativas.
+
+Entretanto, a construção do modelo não será realizada diretamente a
+partir dos dados brutos. O estudo seguirá uma sequência estruturada de
+obtenção, tratamento, consolidação, exploração e modelagem dos dados,
+de modo que cada etapa forneça subsídios para a etapa seguinte.
+
+% ============================================================
+% FENÔMENO DE INTERESSE
+% ============================================================
+
+\section{Fenômeno de interesse}
+
+A informalidade no mercado de trabalho apresenta múltiplas dimensões
+e pode estar relacionada às características dos trabalhadores e às
+condições de sua inserção ocupacional.
+
+Neste estudo, o fenômeno de interesse será operacionalizado por meio
+de uma variável binária denominada \textbf{informal}, que classifica
+cada indivíduo da população analítica em duas categorias:
+\textbf{Formal} ou \textbf{Informal}.
+
+A definição da variável resposta será baseada nas categorias de posição
+na ocupação disponibilizadas pela PNAD Contínua. Serão consideradas
+como informais as categorias de trabalhadores sem carteira de trabalho
+assinada, trabalhadores por conta própria e trabalhadores familiares
+auxiliares, conforme a classificação adotada na construção da base
+analítica.
+
+Essa definição transforma um fenômeno socioeconômico complexo em uma
+estrutura estatística observável, permitindo investigar diferenças na
+probabilidade de ocorrência da informalidade entre indivíduos com
+características distintas.
+
+% ============================================================
+% POPULAÇÃO DE INTERESSE
+% ============================================================
+
+\section{População de interesse}
+
+A população analítica do estudo será constituída por pessoas ocupadas
+com idade igual ou superior a \textbf{14 anos}, observadas no quarto
+trimestre dos anos de 2023 a 2025.
+
+A restrição da população aos indivíduos ocupados decorre da própria
+natureza da variável resposta investigada. A classificação entre
+formalidade e informalidade pressupõe a existência de uma inserção
+ocupacional, não sendo aplicável, para os objetivos deste estudo, a
+indivíduos fora da população ocupada.
+
+Também serão consideradas apenas observações com informação válida
+sobre renda do trabalho e posição na ocupação, além das demais
+variáveis utilizadas na construção da base analítica.
+
+Essa definição estabelece de forma explícita a população sobre a qual
+as conclusões estatísticas serão interpretadas.
+
+% ============================================================
+% VARIÁVEIS DE INTERESSE
+% ============================================================
+
+\section{Variáveis de interesse}
+
+A variável resposta principal do estudo é a condição de informalidade,
+representada por uma variável binária com duas categorias:
+\textbf{Formal} e \textbf{Informal}.
+
+As variáveis explicativas inicialmente consideradas representam
+características demográficas, regionais, educacionais e ocupacionais
+dos indivíduos.
+
+Entre elas estão a \textbf{idade}, o \textbf{sexo}, a
+\textbf{cor ou raça}, o \textbf{nível de escolaridade}, a
+\textbf{Unidade da Federação}, o número de \textbf{horas trabalhadas}
+e a \textbf{renda do trabalho}.
+
+A utilização conjunta dessas características permite investigar se a
+probabilidade de informalidade apresenta diferenças sistemáticas
+segundo diferentes perfis individuais e condições de inserção
+ocupacional.
+
+A definição final do conjunto de variáveis que será utilizado nos
+modelos será realizada após a análise exploratória e a avaliação de
+suas características estatísticas.
+
+% ============================================================
+% HORIZONTE TEMPORAL
+% ============================================================
+
+\section{Horizonte temporal}
+
+O estudo considera três anos consecutivos, de \textbf{2023 a 2025},
+utilizando exclusivamente o \textbf{quarto trimestre} de cada ano.
+
+A escolha do mesmo trimestre constitui uma estratégia de
+comparabilidade temporal. Como características do mercado de trabalho
+podem apresentar variações sazonais, comparar diferentes trimestres
+poderia introduzir diferenças que não necessariamente estariam
+relacionadas ao fenômeno investigado.
+
+Ao manter constante o trimestre de referência, o estudo busca reduzir
+essa fonte de variação e concentrar a comparação nas diferenças
+observadas entre os anos e nas características dos indivíduos.
+
+A dimensão temporal, entretanto, não será interpretada como uma série
+temporal tradicional. O objetivo principal não é modelar a evolução
+mensal ou trimestral da informalidade, mas utilizar diferentes anos de
+observação como parte da estrutura da população analisada.
+
+% ============================================================
+% CONSTRUÇÃO DA BASE ANALÍTICA
+% ============================================================
+
+\section{Construção da base analítica}
+
+A construção da base de dados será realizada de forma estruturada,
+separando as etapas de obtenção dos dados brutos, processamento e
+consolidação.
+
+Inicialmente, os microdados da PNAD Contínua serão obtidos diretamente
+a partir da infraestrutura disponibilizada pelo IBGE, utilizando o
+pacote \textbf{PNADcIBGE} no ambiente R.
+
+Os dados originais serão preservados em uma camada denominada
+\textbf{RAW}, mantendo uma cópia dos arquivos conforme obtidos na
+etapa de extração. Posteriormente, serão aplicados os filtros
+necessários à definição da população de interesse e construídas as
+variáveis derivadas utilizadas na análise.
+
+A etapa seguinte produzirá uma base \textbf{processada}, contendo as
+observações elegíveis e as variáveis necessárias ao estudo. Finalmente,
+essa base será organizada em uma estrutura \textbf{consolidada},
+destinada às etapas posteriores de análise exploratória e modelagem.
+
+Essa separação permite preservar a rastreabilidade entre os dados
+originais e a base efetivamente utilizada nos modelos estatísticos.
+
+% ============================================================
+% ESTRUTURA ESTATÍSTICA DO PROBLEMA
+% ============================================================
+
+\section{Estrutura estatística do problema}
+
+A natureza binária da variável resposta conduz naturalmente à
+formulação do problema como um Modelo Linear Generalizado.
+
+Seja $Y_i$ a variável indicadora da condição de informalidade do
+indivíduo $i$, definida por
+
+\begin{equation}
+Y_i =
+\begin{cases}
+1, & \text{se o indivíduo é classificado como informal},\\
+0, & \text{se o indivíduo é classificado como formal}.
+\end{cases}
+\end{equation}
+
+Nesse contexto, o interesse estatístico está associado à modelagem da
+probabilidade
+
+\begin{equation}
+P(Y_i = 1 \mid X_i),
+\end{equation}
+
+em função de um conjunto de covariáveis observadas.
+
+A regressão logística será considerada como modelo de referência para
+essa estrutura, permitindo relacionar as covariáveis à razão de
+chances de ocorrência do evento de interesse.
+
+A especificação definitiva do modelo, entretanto, será estabelecida
+somente após a análise exploratória e a avaliação das características
+das variáveis.
+
+% ============================================================
+% ANÁLISE EXPLORATÓRIA
+% ============================================================
+
+\section{A análise exploratória como etapa inicial}
+
+Antes do ajuste dos modelos, será realizada uma análise exploratória
+da base consolidada.
+
+Essa etapa terá como finalidade compreender a distribuição das
+variáveis, identificar diferenças entre grupos, verificar possíveis
+valores atípicos, avaliar associações entre covariáveis e observar a
+distribuição da condição de informalidade.
+
+A análise exploratória também permitirá verificar características que
+possam influenciar a especificação dos modelos, incluindo assimetrias,
+escalas distintas, possíveis relações não lineares e dependências
+entre variáveis explicativas.
+
+A exploração dos dados não será utilizada como mecanismo automático de
+seleção de variáveis. Seus resultados serão interpretados em conjunto
+com a fundamentação estatística e com a definição do problema de
+pesquisa.
+
+% ============================================================
+% MODELAGEM E AVALIAÇÃO
+% ============================================================
+
+\section{Modelagem e avaliação estatística}
+
+Após a etapa exploratória, serão ajustados modelos candidatos
+compatíveis com a natureza binária da variável resposta.
+
+A comparação entre especificações poderá considerar critérios de
+informação, medidas de qualidade de ajuste e procedimentos de
+validação preditiva. Entre os critérios previstos encontram-se o
+\textbf{AIC}, o \textbf{BIC} e a \textbf{validação cruzada}, conforme
+sua pertinência ao problema e às características da base.
+
+A avaliação dos modelos também incluirá procedimentos de diagnóstico,
+com atenção especial à identificação de observações atípicas,
+observações potencialmente influentes, alavancagem e comportamento dos
+resíduos.
+
+A capacidade preditiva será avaliada por métricas apropriadas ao
+problema de classificação binária, permitindo complementar a análise
+de ajuste com uma avaliação do desempenho dos modelos em dados não
+utilizados diretamente na estimação.
+
+% ============================================================
+% ASSOCIAÇÃO E INTERPRETAÇÃO
+% ============================================================
+
+\section{Associação e interpretação}
+
+As relações identificadas pelos modelos serão interpretadas como
+associações estatísticas condicionais às variáveis incluídas na
+especificação.
+
+Particularmente, os coeficientes da regressão logística poderão ser
+transformados em \textbf{razões de chances (Odds Ratios)}, facilitando
+a interpretação da associação entre as covariáveis e a ocorrência de
+informalidade.
+
+A interpretação dos resultados deverá considerar simultaneamente a
+magnitude dos efeitos, sua incerteza estatística, a qualidade do ajuste
+e o desempenho preditivo dos modelos.
+
+Não será assumido que uma associação estatística identificada pelo
+modelo represente necessariamente uma relação causal. A natureza
+observacional dos dados exige cautela na interpretação dos resultados,
+uma vez que características não observadas ou variáveis não incluídas
+no modelo podem contribuir para as associações encontradas.
+
+% ============================================================
+% REPRODUTIBILIDADE
+% ============================================================
+
+\section{Reprodutibilidade do estudo}
+
+A análise será desenvolvida em ambiente R e organizada de maneira a
+permitir a reprodução das principais etapas do estudo.
+
+O processo de obtenção e preparação dos dados será documentado por
+meio de scripts independentes, com separação entre dados brutos,
+processados e consolidados.
+
+Uma semente aleatória fixa, definida como
+
+\begin{equation}
+\mathrm{SEED}=2026,
+\end{equation}
+
+será utilizada nas etapas que dependam de geração aleatória, como
+procedimentos de amostragem e validação cruzada.
+
+A utilização de uma semente fixa permite que procedimentos
+computacionais aleatórios possam ser repetidos sob as mesmas condições,
+favorecendo a reprodutibilidade dos resultados.
+
+% ============================================================
+% CAMINHO ANALÍTICO
+% ============================================================
+
+\section{Caminho analítico do estudo}
+
+A investigação será conduzida de maneira progressiva, partindo dos
+microdados originais até a avaliação dos modelos estatísticos.
+
+A lógica geral do estudo pode ser representada por:
+
+\begin{center}
+
+\textbf{Microdados}
+
+$\rightarrow$
+
+\textbf{Tratamento}
+
+$\rightarrow$
+
+\textbf{Base consolidada}
+
+$\rightarrow$
+
+\textbf{Análise exploratória}
+
+$\rightarrow$
+
+\textbf{Especificação}
+
+$\rightarrow$
+
+\textbf{GLM}
+
+$\rightarrow$
+
+\textbf{Diagnóstico}
+
+$\rightarrow$
+
+\textbf{Validação}
+
+$\rightarrow$
+
+\textbf{Interpretação}
+
+\end{center}
+
+Essa sequência estabelece uma separação entre a construção da
+informação analítica e a modelagem estatística propriamente dita.
+
+O modelo não será tratado como ponto de partida da investigação, mas
+como consequência da definição do problema, da compreensão dos dados e
+da avaliação das características estatísticas observadas.
+
+% ============================================================
+% ORGANIZAÇÃO DO ESTUDO
+% ============================================================
+
+\section{Organização do estudo}
+
+O trabalho será organizado de modo a separar as diferentes etapas do
+processo estatístico.
+
+A primeira etapa compreende a obtenção e a preparação dos microdados
+da PNAD Contínua. Em seguida, serão documentados os procedimentos de
+filtragem da população de interesse e construção das variáveis
+analíticas.
+
+Posteriormente, a base consolidada será utilizada na análise
+exploratória, que fornecerá evidências para a definição das
+especificações dos modelos.
+
+As etapas seguintes compreenderão o ajuste dos GLMs candidatos, o
+diagnóstico, a comparação entre modelos e a avaliação de sua
+capacidade preditiva.
+
+Por fim, os resultados serão interpretados considerando tanto a
+evidência estatística quanto as limitações decorrentes da natureza
+observacional dos dados.
+
+% ============================================================
+% CONSIDERAÇÕES INICIAIS
+% ============================================================
+
+\section{Considerações iniciais}
+
+O presente estudo propõe uma investigação estatística da informalidade
+entre pessoas ocupadas, utilizando microdados da PNAD Contínua para os
+anos de 2023 a 2025.
+
+A definição de uma população analítica específica, a utilização do
+mesmo trimestre em cada ano e a construção estruturada da base buscam
+garantir maior consistência e rastreabilidade ao processo de análise.
+
+A natureza binária da variável resposta fornece a base para a
+utilização de Modelos Lineares Generalizados, especialmente da
+regressão logística, permitindo investigar como características
+individuais e ocupacionais estão associadas à probabilidade de
+informalidade.
+
+O estudo avançará, portanto, da engenharia e organização dos dados para
+a análise exploratória e, posteriormente, para a construção, diagnóstico
+e avaliação dos modelos estatísticos.
+
+Dessa maneira, esta introdução estabelece o problema e a estrutura
+geral da investigação, enquanto as seções seguintes detalharão as
+fontes dos dados, os procedimentos de tratamento, a fundamentação
+teórica dos GLMs, os critérios de seleção dos modelos e os resultados
+obtidos.

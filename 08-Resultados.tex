@@ -1,0 +1,234 @@
+% CAPÍTULO 09 - CONCLUSÃO
+% Conferir a posição deste input no 00-Main.tex antes da compilação.
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+\section{Retomada do objetivo da pesquisa}
+
+Este trabalho teve como objetivo desenvolver um diagnóstico estatístico
+da vulnerabilidade econômica entre trabalhadores ocupados no Brasil,
+utilizando dados da Pesquisa Nacional por Amostra de Domicílios Contínua
+(PNAD Contínua) referentes aos anos de 2023, 2024 e 2025. Para isso,
+adotou-se uma definição operacional de vulnerabilidade baseada no
+rendimento mensal individual do trabalho igual ou inferior a 1,5
+salário mínimo vigente em cada ano.
+
+A proposta foi além da descrição isolada da renda. Buscou-se identificar
+como características individuais e ocupacionais se associam à
+vulnerabilidade, mensurar sua distribuição entre diferentes posições
+na ocupação e construir uma classificação baseada nas probabilidades
+estimadas por um Modelo Linear Generalizado binomial com ligação
+logit. Dessa forma, o estudo articulou três dimensões: explicação
+estatística das diferenças observadas, diagnóstico populacional e
+classificação dos registros em perfis de probabilidade.
+
+A utilização do desenho amostral complexo da PNAD Contínua foi parte
+central da estratégia metodológica. As estimativas incorporaram pesos,
+estratos e unidades primárias de amostragem, de modo a respeitar a
+estrutura da pesquisa e produzir resultados populacionais compatíveis
+com o plano amostral. Os totais acumulados de 2023 a 2025 foram
+interpretados como população-ano, e não como contagem de pessoas
+únicas acompanhadas longitudinalmente.
+
+\section{Principais conclusões empíricas}
+
+Os resultados indicaram que a vulnerabilidade econômica alcançou
+aproximadamente 51,04\% da população ocupada estimada no conjunto
+dos anos analisados. Esse percentual corresponde a cerca de 152,98
+milhões de registros populacionais estimados quando somadas as
+populações-ano de 2023, 2024 e 2025. A magnitude do resultado evidencia
+que a renda do trabalho abaixo do limite operacional adotado não
+constitui uma situação restrita a grupos ocupacionais pequenos ou
+marginais, mas um fenômeno de grande dimensão no mercado de trabalho.
+
+O modelo identificou associações estatísticas relevantes entre
+vulnerabilidade e características individuais e ocupacionais. A
+escolaridade apresentou um gradiente expressivo: níveis mais baixos
+de instrução estiveram associados a maiores chances relativas de
+vulnerabilidade, enquanto o ensino superior completo apresentou
+associação inversa em relação à categoria de referência. Também
+foram observadas diferenças por sexo e raça/cor, indicando que a
+exposição à vulnerabilidade não se distribui de maneira uniforme
+entre os grupos sociais.
+
+A posição na ocupação foi igualmente importante. Os resultados
+destacaram a situação dos trabalhadores domésticos sem carteira
+assinada e dos empregados do setor privado sem carteira, que
+apresentaram taxas elevadas de vulnerabilidade. Entretanto, o
+diagnóstico populacional mostrou que a dimensão do problema não
+pode ser compreendida apenas pela comparação das taxas internas.
+Trabalhadores por conta própria e empregados privados com carteira,
+por exemplo, também representam parcelas expressivas do total de
+vulneráveis devido ao tamanho de suas populações.
+
+Essa distinção entre intensidade e escala constitui uma das
+contribuições analíticas do estudo. A taxa dentro de um grupo informa
+a concentração relativa da vulnerabilidade naquele segmento; a
+participação no total de vulneráveis informa quanto o grupo contribui
+para o problema agregado. Políticas ou diagnósticos que considerem
+apenas uma dessas dimensões podem deixar de identificar segmentos
+relevantes.
+
+\section{Contribuição da ferramenta de classificação}
+
+Uma contribuição central do trabalho foi transformar as probabilidades
+estimadas pelo modelo em três perfis operacionais: menor probabilidade,
+probabilidade intermediária e maior probabilidade de vulnerabilidade.
+A classificação foi construída com os pontos de corte de 0,35 e 0,50,
+com a finalidade de facilitar a interpretação e a priorização
+diagnóstica.
+
+O perfil de maior probabilidade reuniu aproximadamente 52,9\% da
+população-ano estimada e concentrou 76,7\% do total de vulneráveis.
+Esse resultado demonstra a utilidade potencial da classificação para
+identificar segmentos nos quais a vulnerabilidade observada se encontra
+mais concentrada. Os perfis intermediário e de menor probabilidade
+também são relevantes, pois permitem distinguir situações com diferentes
+intensidades estimadas e apoiar análises mais específicas.
+
+A proximidade entre a probabilidade média estimada e a taxa observada
+em cada perfil indicou coerência agregada da segmentação. Essa
+concordância, contudo, não significa que todas as probabilidades
+individuais estejam perfeitamente calibradas. A classificação deve
+ser entendida como instrumento estatístico de organização e diagnóstico
+dos registros, e não como determinação infalível da condição econômica
+de cada trabalhador.
+
+A validação temporal, realizada com estimação nos anos de 2023 e 2024
+e avaliação no ano de 2025, apresentou AUC ponderada de 0,8248.
+As métricas obtidas para diferentes pontos de corte demonstraram que
+a escolha do limite depende da finalidade da aplicação. O corte de
+0,40 foi considerado uma referência operacional inicial por combinar
+sensibilidade elevada e especificidade moderada; o corte de 0,35
+permanece como alternativa quando a prioridade é identificar uma
+parcela maior dos casos vulneráveis.
+
+A validação em 2025 constitui evidência favorável ao desempenho fora
+do período de estimação, mas não deve ser interpretada como garantia
+de estabilidade em todos os anos futuros. Como foi avaliado apenas
+um ano de teste, novas observações serão necessárias para verificar
+a manutenção do desempenho diante de mudanças econômicas e
+ocupacionais.
+
+\section{Aplicações para o diagnóstico econômico}
+
+A ferramenta desenvolvida pode contribuir para diferentes usos
+analíticos e institucionais. Em primeiro lugar, permite identificar
+grupos nos quais a vulnerabilidade apresenta maior intensidade,
+como trabalhadores domésticos sem carteira e empregados privados
+sem carteira. Em segundo lugar, permite reconhecer grupos numerosos
+que, mesmo apresentando taxas internas inferiores, representam
+parcela importante do total de trabalhadores vulneráveis.
+
+Em aplicações de monitoramento, a combinação entre taxas por grupo,
+estimativas populacionais e perfis de probabilidade pode apoiar a
+definição de prioridades para estudos territoriais, setoriais e
+ocupacionais. A ferramenta também pode auxiliar na formulação de
+perguntas para avaliações mais detalhadas: quais segmentos concentram
+a vulnerabilidade? Em quais grupos a vulnerabilidade é mais intensa?
+Quais características estão associadas a maior exposição? Em que
+segmentos uma ação de alcance amplo poderia atingir maior número
+de trabalhadores?
+
+O modelo não substitui a análise substantiva nem os critérios
+administrativos de programas públicos. As probabilidades estimadas
+não devem ser utilizadas isoladamente para conceder, restringir ou
+negar benefícios. Sua utilização mais apropriada é como instrumento
+de diagnóstico, triagem analítica e apoio à identificação de
+segmentos que mereçam investigação adicional.
+
+\section{Limitações do estudo}
+
+Os resultados devem ser interpretados à luz de algumas limitações.
+A primeira diz respeito à definição operacional de vulnerabilidade.
+O limite de 1,5 salário mínimo permite construir uma regra objetiva
+e comparável entre os anos, considerando o valor vigente em cada
+período. Entretanto, renda individual do trabalho não representa
+todas as dimensões do bem-estar econômico. Não incorpora, por si
+só, renda domiciliar, composição familiar, patrimônio, custo de vida
+regional, transferências, despesas essenciais ou acesso a serviços.
+
+A segunda limitação decorre da natureza observacional dos dados.
+As associações estimadas pelo MLG não demonstram causalidade.
+Diferenças entre grupos podem refletir mecanismos não observados,
+características institucionais, condições regionais ou outras
+variáveis não incluídas na especificação. Os resultados devem ser
+interpretados como associações condicionais às variáveis disponíveis
+no modelo.
+
+A terceira limitação está relacionada ao período de análise. Embora
+a base reúna três anos, a validação temporal reservou apenas 2025
+como período de teste. A avaliação em um único ano não permite
+concluir que o desempenho será mantido em períodos econômicos
+distintos ou diante de alterações relevantes na estrutura do mercado
+de trabalho.
+
+Também é necessário considerar a precisão de categorias com baixa
+frequência amostral. O caso dos trabalhadores familiares auxiliares
+apresentou estimativa de razão de chances elevada, mas baseada em
+poucas observações e com intervalo de confiança amplo. Resultados
+dessa natureza devem ser apresentados com cautela e não podem ser
+tratados com a mesma segurança de estimativas apoiadas em amostras
+mais numerosas.
+
+Por fim, a soma das estimativas dos três anos representa população-ano.
+Ela é adequada para resumir a dimensão acumulada das observações
+anuais, mas não equivale ao número de pessoas distintas no período.
+Essa distinção deve ser preservada em qualquer divulgação dos totais.
+
+\section{Possibilidades de desenvolvimento futuro}
+
+O desenvolvimento futuro da ferramenta pode ocorrer por etapas,
+sem comprometer a estrutura já construída. Uma primeira possibilidade
+é ampliar a validação temporal com novos anos da PNAD Contínua,
+verificando estabilidade das métricas, calibração e distribuição
+dos perfis. Essa ampliação permitiria avaliar se o desempenho observado
+em 2025 se mantém em diferentes conjunturas.
+
+Outra possibilidade é aprofundar o diagnóstico territorial e setorial,
+desde que a precisão amostral permita estimativas confiáveis. A
+desagregação por região, unidade da Federação, setor de atividade
+ou outros recortes pode revelar heterogeneidades que não aparecem
+na análise agregada nacional. Tais extensões devem respeitar o
+desenho amostral e apresentar medidas de incerteza.
+
+Também poderá ser avaliada, em pesquisa posterior, a incorporação
+de dimensões complementares de vulnerabilidade, como renda domiciliar,
+composição familiar, custo de vida e estabilidade ocupacional. Essa
+ampliação exigiria redefinir o objetivo e a variável de resposta,
+evitando misturar conceitos distintos em uma única classificação
+sem fundamentação teórica.
+
+Por último, a ferramenta pode ser organizada como um procedimento
+reprodutível de atualização: leitura dos microdados, tratamento,
+construção da variável de vulnerabilidade, estimação, avaliação,
+classificação e geração de tabelas e gráficos. A documentação dos
+scripts em R, dos critérios adotados e das saídas produzidas é
+fundamental para permitir auditoria, replicação e atualização dos
+resultados.
+
+\section{Considerações finais}
+
+O estudo demonstrou que é possível articular a complexidade do
+desenho amostral da PNAD Contínua, a modelagem estatística da
+vulnerabilidade e a construção de uma classificação de utilidade
+diagnóstica. O resultado não é apenas uma estimativa agregada da
+proporção de trabalhadores com rendimento abaixo do limite adotado,
+mas um conjunto integrado de evidências sobre desigualdades,
+posições ocupacionais, dimensão populacional e concentração de
+probabilidades estimadas.
+
+A principal contribuição está na construção de uma ferramenta
+que organiza informações estatísticas para tornar mais visíveis
+os diferentes padrões de vulnerabilidade entre os ocupados. Ao
+distinguir grupos com maior intensidade de vulnerabilidade daqueles
+que concentram maior número de trabalhadores vulneráveis, o estudo
+oferece uma base mais informativa para o diagnóstico econômico.
+
+Conclui-se, portanto, que a classificação proposta possui potencial
+como instrumento de apoio à análise do mercado de trabalho brasileiro,
+desde que utilizada com transparência metodológica, atenção à
+incerteza amostral e respeito aos limites de interpretação do modelo.
+Seu valor está em apoiar a compreensão e a identificação de problemas
+econômicos, não em substituir a avaliação social, a análise institucional
+ou a decisão pública fundamentada.

@@ -1,0 +1,156 @@
+% ============================================================
+% APÊNDICE A - CÓDIGOS E PROCEDIMENTOS COMPUTACIONAIS EM R
+% Inserir após a Conclusão, dentro de apendicesenv.
+% ============================================================
+
+\begin{apendicesenv}
+\partapendices
+
+\chapter{Códigos e procedimentos computacionais em R}
+\label{ap:codigos-r}
+
+\section{Finalidade e organização do apêndice}
+
+Este apêndice documenta os principais procedimentos computacionais empregados na construção da base analítica, na definição operacional da vulnerabilidade econômica, na incorporação do desenho amostral da Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua) e na estimação do Modelo Linear Generalizado (MLG) binomial com ligação logit. Também registra a lógica da classificação final dos trabalhadores segundo as probabilidades estimadas.
+
+A documentação tem finalidade de transparência e reprodutibilidade. Os nomes de objetos e variáveis são mantidos conforme registrados no fluxo de trabalho: \texttt{pnad\_raw}, \texttt{base\_ocupados16}, \texttt{base\_vulnerabilidade18}, \texttt{desenho20}, \texttt{desenho22}, \texttt{mlg22} e \texttt{base\_diagnostico36}. Os trechos abaixo reproduzem os comandos centrais cuja estrutura está documentada no desenvolvimento do estudo. Eles não devem ser confundidos com uma cópia integral de todos os arquivos-fonte originais: o arquivo compactado do projeto LaTeX consultado não continha os scripts \texttt{.R}.
+
+\section{Ambiente computacional e pacotes}
+
+A análise foi desenvolvida na linguagem R, com procedimentos de análise de amostras complexas implementados pelo pacote \texttt{survey} \cite{RsurveyPackage}. O pacote \texttt{dplyr} foi utilizado na manipulação e transformação das bases; \texttt{survey}, na declaração do plano amostral e na estimação ponderada; \texttt{tidyr}, no tratamento e organização de tabelas; e \texttt{ggplot2}, na produção de gráficos. O carregamento dos pacotes centrais é apresentado a seguir.
+
+\begin{verbatim}
+library(dplyr)
+library(survey)
+library(tidyr)
+library(ggplot2)
+
+options(survey.lonely.psu = "adjust")
+\end{verbatim}
+
+A opção \texttt{survey.lonely.psu = "adjust"} define o tratamento adotado pelo pacote \texttt{survey} para estratos com apenas uma unidade primária de amostragem observada. Essa decisão precisa ser informada porque influencia o cálculo da variância sob o desenho complexo; não transforma, entretanto, o desenho amostral em uma amostra aleatória simples.
+
+\section{Construção da população analítica -- Etapa 16}
+
+A população de interesse foi delimitada aos indivíduos classificados como ocupados e com informação válida de rendimento mensal do trabalho. A variável \texttt{VD4002} identifica a condição de ocupação e \texttt{VD4020} contém o rendimento utilizado na definição operacional da vulnerabilidade.
+
+\begin{verbatim}
+base_ocupados16 <- pnad_raw %>%
+  filter(
+    VD4002 == "Pessoas ocupadas",
+    !is.na(VD4020)
+  )
+\end{verbatim}
+
+Após os filtros e as verificações de consistência, a base analítica consolidada do estudo reuniu 625.186 observações dos anos de 2023, 2024 e 2025. A contagem representa registros amostrais do período, não pessoas únicas acompanhadas longitudinalmente.
+
+\section{Definição operacional da vulnerabilidade -- Etapa 18}
+
+A classificação foi definida pela comparação do rendimento individual mensal do trabalho com o limite de 1,5 salário mínimo vigente em cada ano. Foram utilizados os valores nominais de R\$ 1.320 em 2023, R\$ 1.412 em 2024 e R\$ 1.518 em 2025. Assim, os limites anuais correspondem, respectivamente, a R\$ 1.980, R\$ 2.118 e R\$ 2.277.
+
+O trecho abaixo apresenta a regra operacional aplicada à base. Rendimento igual a zero foi mantido e classificado como vulnerável; somente valores ausentes foram excluídos na etapa de formação da população analítica.
+
+\begin{verbatim}
+base_vulnerabilidade18 <- base_ocupados16 %>%
+  mutate(
+    salario_minimo = case_when(
+      Ano == 2023 ~ 1320,
+      Ano == 2024 ~ 1412,
+      Ano == 2025 ~ 1518,
+      TRUE ~ NA_real_
+    ),
+    limite_vulnerabilidade = 1.5 * salario_minimo,
+    renda_em_salarios_minimos = VD4020 / salario_minimo,
+    vulnerabilidade = if_else(
+      VD4020 <= limite_vulnerabilidade, 1L, 0L
+    )
+  )
+\end{verbatim}
+
+A renda não foi incluída como variável explicativa do MLG, pois participa diretamente da construção da variável-resposta. Incluí-la entre os preditores produziria vazamento de informação (\textit{data leakage}) e uma avaliação artificialmente otimista da capacidade classificatória.
+
+\section{Declaração do desenho amostral}
+
+A PNAD Contínua utiliza plano amostral complexo, conforme a documentação metodológica do IBGE \cite{IBGE_PNADC_2025}. Por isso, as estimativas do estudo incorporaram peso individual, estrato e unidade primária de amostragem. Para a combinação de anos, foram construídos identificadores específicos por ano, evitando que códigos iguais de UPA ou estrato em anos distintos fossem tratados como uma mesma unidade amostral.
+
+\begin{verbatim}
+base_mlg20 <- base_vulnerabilidade18 %>%
+  mutate(
+    upa_ano = interaction(Ano, UPA, drop = TRUE),
+    estrato_ano = interaction(Ano, Estrato, drop = TRUE)
+  )
+
+desenho20 <- svydesign(
+  ids = ~upa_ano,
+  strata = ~estrato_ano,
+  weights = ~V1028,
+  data = base_mlg20,
+  nest = TRUE
+)
+\end{verbatim}
+
+A especificação utiliza \texttt{V1028} como peso individual, \texttt{upa\_ano} como identificador de conglomerado e \texttt{estrato\_ano} como estrato. A função \texttt{svydesign()} permite que as estimativas e seus erros-padrão considerem as características informadas do plano amostral, em vez de pressupor independência e equiprobabilidade entre todas as observações.
+
+\section{Construção e estimação do MLG quadrático -- Etapas 22 a 28}
+
+A variável-resposta binária foi modelada por distribuição quase-binomial e função de ligação logit, seguindo a estrutura geral dos modelos lineares generalizados e a formulação da regressão logística \cite{McCullaghNelder1989,HosmerLemeshowSturdivant2013}. A especificação incluiu sexo, idade, raça/cor, escolaridade, posição na ocupação, jornada habitual e ano. Foram acrescentados termos quadráticos para idade e jornada, permitindo representar relações não lineares sem impor uma associação estritamente linear na escala do preditor.
+
+\begin{verbatim}
+desenho22 <- update(
+  desenho20,
+  idade2 = idade^2,
+  jornada2 = jornada^2
+)
+
+mlg22 <- svyglm(
+  vulnerabilidade ~ V2007 + idade + idade2 + V2010 +
+    VD3004 + VD4009 + jornada + jornada2 + Ano,
+  design = desenho22,
+  family = quasibinomial(link = "logit")
+)
+\end{verbatim}
+
+A função \texttt{svyglm()} ajusta o modelo considerando o desenho amostral declarado, abordagem discutida por Lumley (2010) e Lumley e Scott (2017) \cite{Lumley2010ComplexSurveys,LumleyScott2017}. A família \texttt{quasibinomial()} é apropriada para a resposta binária nesse contexto e evita tratar os pesos amostrais como se fossem contagens binomiais inteiras. Os coeficientes são interpretados na escala de logaritmo das chances; sua exponenciação produz razões de chances (\textit{odds ratios}). Para idade e jornada, os termos linear e quadrático devem ser interpretados conjuntamente.
+
+\section{Testes conjuntos e avaliação do ajuste}
+
+A avaliação dos efeitos de variáveis categóricas e de conjuntos de termos foi realizada por testes de Wald compatíveis com o objeto de desenho amostral. A função \texttt{regTermTest()} do pacote \texttt{survey} é indicada para testar termos ou blocos de coeficientes em modelos ajustados por \texttt{svyglm()}.
+
+\begin{verbatim}
+# Exemplos de testes conjuntos no modelo estimado
+regTermTest(mlg22, ~ V2007)
+regTermTest(mlg22, ~ idade + idade2)
+regTermTest(mlg22, ~ V2010)
+regTermTest(mlg22, ~ VD3004)
+regTermTest(mlg22, ~ VD4009)
+regTermTest(mlg22, ~ jornada + jornada2)
+regTermTest(mlg22, ~ Ano)
+\end{verbatim}
+
+Os diagnósticos registrados no estudo incluíram convergência, parâmetro de dispersão, distribuição das probabilidades ajustadas, resíduos de Pearson e calibração por decis. Resíduos extremos foram tratados como sinais para investigação, não como justificativa automática para exclusão de observações.
+
+\section{Validação temporal}
+
+A avaliação temporal separou os anos de 2023 e 2024 para treinamento e 2025 para teste. Na especificação de validação, a variável \texttt{Ano} foi retirada porque o modelo estimado no período de treinamento não poderia estimar um coeficiente próprio para a categoria de 2025, ausente daquela amostra. Os demais preditores foram mantidos.
+
+A avaliação foi feita com métricas ponderadas pelo desenho amostral, incluindo sensibilidade, especificidade, precisão, acurácia, F1 e área sob a curva ROC. A calibração foi examinada pela comparação entre proporções observadas e probabilidades médias preditas em decis. O resultado de 2025 constitui evidência de desempenho fora do período de treinamento, mas não equivale a uma validação temporal em vários anos futuros.
+
+\section{Classificação em perfis de probabilidade -- Etapa 36}
+
+A etapa final de classificação agrupou os registros segundo a probabilidade ajustada de vulnerabilidade. Os pontos de corte foram definidos como faixas de diagnóstico: menor probabilidade abaixo de 0,35; intermediária de 0,35 até menos de 0,50; e maior probabilidade a partir de 0,50.
+
+\begin{verbatim}
+base_diagnostico36 <- base_mlg28 %>%
+  mutate(
+    perfil_risco = case_when(
+      prob_ajustada < 0.35 ~ "Menor probabilidade",
+      prob_ajustada < 0.50 ~ "Intermediaria",
+      TRUE ~ "Maior probabilidade"
+    )
+  )
+\end{verbatim}
+
+A classificação foi posteriormente resumida com o desenho amostral, estimando população representada, número estimado de vulneráveis, taxa observada e probabilidade média em cada perfil. Os limites não representam categorias legais nem diagnósticos individuais definitivos; são faixas operacionais para organizar a leitura dos resultados e apoiar o diagnóstico econômico.
+
+
+\end{apendicesenv}

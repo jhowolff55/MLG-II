@@ -1,0 +1,659 @@
+% ============================================================
+% 03-BASE-CONSOLIDADA.TEX
+% ESTUDO PNAD
+% ============================================================
+
+\chapter{Construção da Base Consolidada}
+
+\label{chap:base-consolidada}
+
+% ============================================================
+% 3.1 ARQUITETURA DE DADOS
+% ============================================================
+
+\section{Arquitetura de Dados}
+
+A construção da base utilizada neste estudo foi organizada em três
+camadas: \textit{raw}, \textit{processed} e \textit{consolidated}.
+
+Essa separação permite distinguir os dados originalmente obtidos das
+fontes, os dados submetidos aos procedimentos de tratamento e a
+estrutura final utilizada nas análises estatísticas.
+
+O fluxo adotado é representado por:
+
+\begin{center}
+\texttt{Fonte dos microdados}
+$\rightarrow$
+\texttt{data/raw/}
+$\rightarrow$
+\texttt{data/processed/}
+$\rightarrow$
+\texttt{data/consolidated/}
+$\rightarrow$
+\texttt{Análise estatística}
+\end{center}
+
+A separação entre as camadas permite preservar as versões anteriores
+dos dados e reconstruir a base consolidada sem modificar os arquivos
+originais.
+
+% ============================================================
+% 3.2 CAMADA RAW
+% ============================================================
+
+\section{Camada de Dados Brutos}
+
+A camada \textit{raw} contém os arquivos obtidos originalmente a partir
+das fontes utilizadas na construção da base da PNAD.
+
+Esses arquivos representam a referência inicial do processamento e são
+mantidos sem alterações decorrentes das etapas analíticas.
+
+A preservação dessa camada permite identificar a origem dos dados e
+reexecutar os procedimentos de tratamento sempre que necessário.
+
+% ============================================================
+% 3.3 CAMADA PROCESSED
+% ============================================================
+
+\section{Camada de Dados Processados}
+
+A camada \textit{processed} contém os dados após os procedimentos de
+seleção, padronização e tratamento necessários para sua utilização no
+estudo.
+
+Nessa etapa são realizadas operações como:
+
+\begin{itemize}
+    \item seleção das variáveis de interesse;
+    \item padronização dos nomes das variáveis;
+    \item adequação dos tipos de dados;
+    \item tratamento da estrutura das categorias;
+    \item aplicação dos critérios definidos para a população estudada;
+    \item verificações preliminares de consistência.
+\end{itemize}
+
+O processamento é realizado antes da consolidação para que a base final
+seja construída a partir de informações previamente estruturadas e
+padronizadas.
+
+% ============================================================
+% 3.4 CONSTRUÇÃO DA BASE CONSOLIDADA
+% ============================================================
+
+\section{Construção da Base Consolidada}
+
+A base consolidada representa a estrutura final dos microdados
+selecionados para o estudo.
+
+Sua construção consiste na integração das informações processadas em
+uma única tabela, mantendo uma linha para cada registro da unidade
+amostral considerada na base.
+
+A estrutura consolidada é armazenada no arquivo:
+
+\begin{center}
+\texttt{data/consolidated/pnad\_consolidada.csv}
+\end{center}
+
+A base consolidada constitui a principal estrutura de entrada para as
+análises estatísticas desenvolvidas nas etapas posteriores.
+
+% ============================================================
+% 3.5 ESTRUTURA DA BASE
+% ============================================================
+
+\section{Estrutura da Base Consolidada}
+
+A base consolidada possui nove variáveis:
+
+\begin{center}
+\texttt{ano | uf | sexo | idade | cor\_raca | escolaridade |
+horas\_trab | renda | informal}
+\end{center}
+
+As variáveis foram selecionadas de modo a representar características
+demográficas, educacionais e relacionadas à inserção dos indivíduos no
+mercado de trabalho.
+
+A estrutura não deve ser interpretada como uma série temporal agregada.
+A variável \texttt{ano} identifica o período ao qual o registro está
+associado, enquanto as demais variáveis caracterizam cada observação
+individual.
+
+% ============================================================
+% 3.6 DIMENSÃO DA BASE
+% ============================================================
+
+\section{Dimensão da Base}
+
+A base consolidada apresenta:
+
+\begin{center}
+\textbf{N = 610.643 observações}
+\end{center}
+
+e
+
+\begin{center}
+\textbf{p = 9 variáveis}
+\end{center}
+
+Portanto, a estrutura consolidada contém 610.643 registros distribuídos
+em nove variáveis.
+
+A quantidade de registros corresponde à estrutura obtida após os
+procedimentos de preparação e consolidação dos dados.
+
+O número total de observações da base não deve ser confundido com o
+tamanho da amostra utilizada em procedimentos estatísticos específicos.
+Cada análise poderá estabelecer critérios adicionais de seleção de
+observações de acordo com suas respectivas hipóteses e objetivos.
+
+% ============================================================
+% 3.7 DICIONÁRIO
+% ============================================================
+
+\section{Dicionário das Variáveis}
+
+A estrutura da base consolidada é apresentada na
+Tabela~\ref{tab:dicionario-pnad}.
+
+\begin{table}[H]
+\centering
+\caption{Dicionário das variáveis da base consolidada}
+\label{tab:dicionario-pnad}
+
+\begin{tabularx}{0.95\textwidth}{p{0.22\textwidth} p{0.20\textwidth} X}
+
+\toprule
+
+\textbf{Variável} &
+\textbf{Tipo} &
+\textbf{Descrição} \\
+
+\midrule
+
+\texttt{ano} &
+Fator &
+Ano de referência da observação. \\
+
+\texttt{uf} &
+Fator &
+Unidade da Federação associada ao registro. \\
+
+\texttt{sexo} &
+Fator &
+Sexo do indivíduo, categorizado em Homem e Mulher. \\
+
+\texttt{idade} &
+Numérica &
+Idade do indivíduo em anos. \\
+
+\texttt{cor\_raca} &
+Fator &
+Categoria de cor ou raça declarada no registro. \\
+
+\texttt{escolaridade} &
+Fator &
+Categoria correspondente ao nível de escolaridade considerado no
+estudo. \\
+
+\texttt{horas\_trab} &
+Numérica &
+Quantidade de horas trabalhadas utilizada na caracterização da
+atividade laboral. \\
+
+\texttt{renda} &
+Numérica &
+Renda utilizada na análise das condições econômicas e/ou laborais. \\
+
+\texttt{informal} &
+Fator &
+Classificação da condição de formalidade da atividade laboral,
+categorizada em Formal e Informal. \\
+
+\bottomrule
+
+\end{tabularx}
+\end{table}
+
+Os nomes das variáveis foram padronizados para facilitar a utilização
+computacional e manter consistência entre as etapas de processamento,
+consolidação e análise.
+
+% ============================================================
+% 3.8 TIPOS DAS VARIÁVEIS
+% ============================================================
+
+\section{Tipos das Variáveis}
+
+A estrutura final apresenta variáveis categóricas e quantitativas.
+
+As variáveis \texttt{ano}, \texttt{uf}, \texttt{sexo},
+\texttt{cor\_raca}, \texttt{escolaridade} e \texttt{informal} estão
+armazenadas como fatores.
+
+As variáveis \texttt{idade}, \texttt{horas\_trab} e \texttt{renda}
+estão armazenadas como variáveis numéricas.
+
+Essa distinção é preservada na base consolidada porque determina os
+procedimentos estatísticos que poderão ser aplicados posteriormente.
+
+Variáveis categóricas serão tratadas de acordo com sua natureza
+qualitativa, enquanto as variáveis quantitativas poderão ser utilizadas
+em análises descritivas e modelagens compatíveis com suas propriedades.
+
+% ============================================================
+% 3.9 ESTRUTURA TEMPORAL
+% ============================================================
+
+\section{Dimensão Temporal}
+
+A variável \texttt{ano} identifica o período de referência de cada
+registro.
+
+Diferentemente de uma série temporal convencional, em que cada
+observação representa uma unidade temporal agregada, a estrutura desta
+base contém múltiplos registros associados a um mesmo ano.
+
+Assim, o ano deve ser interpretado como uma característica temporal do
+registro e não como uma chave única da base.
+
+A ordenação cronológica será considerada nas análises que utilizarem o
+tempo como dimensão de comparação entre os períodos.
+
+% ============================================================
+% 3.10 VALORES AUSENTES
+% ============================================================
+
+\section{Valores Ausentes}
+
+A completude da base consolidada foi verificada para todas as nove
+variáveis.
+
+A análise identificou:
+
+\begin{center}
+\textbf{0 valores ausentes (\texttt{NA})}
+\end{center}
+
+e
+
+\begin{center}
+\textbf{0 registros vazios}
+\end{center}
+
+nas variáveis avaliadas.
+
+Dessa forma, as nove variáveis apresentam 100\% de preenchimento na
+base consolidada.
+
+Esse resultado indica que não foram identificados valores ausentes na
+estrutura final e, portanto, não há necessidade de aplicação de métodos
+de imputação decorrente de ausência de dados nesta etapa.
+
+A completude, entretanto, não implica necessariamente validade
+estatística dos registros. Por esse motivo, a avaliação de consistência
+das variáveis constitui uma etapa complementar da auditoria.
+
+% ============================================================
+% 3.11 CONSISTÊNCIA
+% ============================================================
+
+\section{Consistência dos Dados}
+
+Foram realizadas verificações de domínio sobre as variáveis numéricas.
+
+Não foram identificados:
+
+\begin{itemize}
+    \item valores de idade inferiores a zero;
+    \item valores de horas trabalhadas inferiores a zero;
+    \item valores de renda inferiores a zero.
+\end{itemize}
+
+Também foram verificadas as categorias das variáveis qualitativas.
+
+A variável \texttt{sexo} apresenta as categorias:
+
+\begin{center}
+\texttt{Homem} \quad \text{e} \quad \texttt{Mulher}.
+\end{center}
+
+A variável \texttt{informal} apresenta:
+
+\begin{center}
+\texttt{Formal} \quad \text{e} \quad \texttt{Informal}.
+\end{center}
+
+A variável \texttt{uf} apresenta 27 categorias correspondentes às
+Unidades da Federação brasileiras.
+
+A variável \texttt{cor\_raca} apresenta as categorias:
+
+\begin{center}
+\texttt{Branca},\ 
+\texttt{Preta},\ 
+\texttt{Amarela},\ 
+\texttt{Parda},\ 
+\texttt{Indígena}
+\text{ e }
+\texttt{Ignorado}.
+\end{center}
+
+As verificações realizadas não identificaram categorias ou valores
+evidentemente incompatíveis com os domínios definidos para as
+variáveis avaliadas.
+
+% ============================================================
+% 3.12 DUPLICIDADE
+% ============================================================
+
+\section{Duplicidade dos Registros}
+
+A verificação de duplicidade identificou 39.031 registros completamente
+idênticos.
+
+A identificação de registros iguais não implica, isoladamente, que
+esses registros representem duplicações indevidas de indivíduos.
+
+Em bases de microdados, indivíduos distintos podem apresentar
+exatamente as mesmas características nas variáveis selecionadas para
+análise. Além disso, a ausência de um identificador individual na
+estrutura consolidada impede determinar, exclusivamente a partir das
+nove variáveis disponíveis, se dois registros idênticos correspondem ao
+mesmo indivíduo ou a indivíduos diferentes.
+
+Por essa razão, os 39.031 registros identificados não foram removidos
+automaticamente nesta etapa.
+
+A decisão sobre eventual exclusão deverá considerar a unidade amostral,
+a estrutura dos microdados de origem e os critérios metodológicos
+adotados para a análise.
+
+Essa abordagem evita que a simples igualdade dos valores seja utilizada
+como critério suficiente para eliminar observações potencialmente
+válidas.
+
+% ============================================================
+% 3.13 BASE CONSOLIDADA E AMOSTRA ANALÍTICA
+% ============================================================
+
+\section{Base Consolidada e Amostra Analítica}
+
+A base consolidada representa o conjunto de registros disponíveis após
+a etapa de preparação dos dados.
+
+Entretanto, cada procedimento estatístico poderá utilizar uma amostra
+analítica específica.
+
+Essa distinção é necessária porque diferentes análises podem exigir
+subconjuntos de indivíduos, períodos ou variáveis.
+
+Por exemplo, uma análise de renda poderá estabelecer critérios
+específicos de idade ou condição de trabalho, enquanto uma análise de
+informalidade poderá utilizar outro conjunto de restrições.
+
+Dessa forma, os filtros específicos de cada análise serão aplicados
+posteriormente, preservando a base consolidada como estrutura de
+referência do estudo.
+
+% ============================================================
+% 3.14 VARIÁVEIS ORIGINAIS E DERIVADAS
+% ============================================================
+
+\section{Variáveis Originais e Derivadas}
+
+As variáveis presentes na base consolidada correspondem às informações
+selecionadas e tratadas durante a preparação dos microdados.
+
+Eventuais variáveis derivadas necessárias às análises posteriores serão
+criadas separadamente.
+
+Entre as possíveis transformações encontram-se:
+
+\begin{itemize}
+    \item criação de faixas etárias;
+    \item transformação ou categorização da renda;
+    \item construção de indicadores derivados;
+    \item recodificação de categorias;
+    \item criação de variáveis binárias;
+    \item construção de variáveis específicas para os modelos.
+\end{itemize}
+
+Essa separação permite preservar a estrutura da base consolidada e
+identificar claramente quais variáveis foram obtidas no processo de
+preparação e quais foram construídas durante a análise.
+
+% ============================================================
+% 3.15 AUDITORIA
+% ============================================================
+
+\section{Auditoria da Base Consolidada}
+
+A auditoria da base consolidada avaliou sua dimensão, estrutura,
+completude, categorias, consistência e duplicidade.
+
+Os principais resultados são apresentados na
+Tabela~\ref{tab:auditoria-pnad}.
+
+\begin{table}[H]
+\centering
+\caption{Resultados da auditoria da base consolidada}
+\label{tab:auditoria-pnad}
+
+\begin{tabularx}{0.90\textwidth}{p{0.55\textwidth} X}
+
+\toprule
+
+\textbf{Verificação} &
+\textbf{Resultado} \\
+
+\midrule
+
+Número de observações &
+610.643 \\
+
+Número de variáveis &
+9 \\
+
+Variáveis esperadas presentes &
+Sim, todas as 9 variáveis \\
+
+Valores ausentes &
+0 \\
+
+Registros vazios &
+0 \\
+
+Idade inferior a zero &
+0 registros \\
+
+Horas trabalhadas inferior a zero &
+0 registros \\
+
+Renda inferior a zero &
+0 registros \\
+
+Registros completamente duplicados &
+39.031 \\
+
+Categorias de UF &
+27 categorias \\
+
+Categorias de sexo &
+2 categorias \\
+
+Categorias de informalidade &
+2 categorias \\
+
+Categorias de cor/raça &
+6 categorias \\
+
+\bottomrule
+
+\end{tabularx}
+\end{table}
+
+Os resultados indicam que a estrutura consolidada apresenta
+completude integral e não apresenta valores negativos nas variáveis
+numéricas avaliadas.
+
+A principal ocorrência identificada na auditoria corresponde aos
+39.031 registros completamente idênticos. A interpretação desses
+registros permanece condicionada à avaliação da unidade amostral e da
+estrutura dos microdados de origem.
+
+% ============================================================
+% 3.16 ORGANIZAÇÃO COMPUTACIONAL
+% ============================================================
+
+\section{Organização dos Arquivos}
+
+Os dados do estudo são organizados de acordo com seu estágio de
+processamento.
+
+A estrutura lógica utilizada é apresentada na
+Tabela~\ref{tab:camadas-pnad}.
+
+\begin{table}[H]
+\centering
+\caption{Organização das camadas de dados}
+\label{tab:camadas-pnad}
+
+\begin{tabularx}{0.90\textwidth}{p{0.22\textwidth} p{0.27\textwidth} X}
+
+\toprule
+
+\textbf{Camada} &
+\textbf{Caminho} &
+\textbf{Finalidade} \\
+
+\midrule
+
+\textit{Raw} &
+\texttt{data/raw/} &
+Preservar os dados originalmente obtidos das fontes. \\
+
+\textit{Processed} &
+\texttt{data/processed/} &
+Armazenar os dados após seleção, tratamento e padronização. \\
+
+\textit{Consolidated} &
+\texttt{data/consolidated/} &
+Armazenar a base final utilizada como referência para as análises. \\
+
+\bottomrule
+
+\end{tabularx}
+\end{table}
+
+A base consolidada utilizada neste estudo encontra-se no caminho:
+
+\begin{center}
+\texttt{data/consolidated/pnad\_consolidada.csv}
+\end{center}
+
+% ============================================================
+% 3.17 REPRODUTIBILIDADE
+% ============================================================
+
+\section{Reprodutibilidade da Construção}
+
+A construção da base consolidada é realizada por meio de procedimentos
+computacionais documentados em scripts.
+
+O fluxo de processamento segue a sequência:
+
+\begin{center}
+\texttt{raw}
+$\rightarrow$
+\texttt{processed}
+$\rightarrow$
+\texttt{consolidated}
+\end{center}
+
+A utilização dessa estrutura permite reconstruir a base consolidada a
+partir das etapas anteriores sem alterar os arquivos de origem.
+
+Essa abordagem reduz a dependência de operações manuais e permite
+reexecutar o processamento caso sejam alterados critérios de seleção,
+variáveis ou períodos de análise.
+
+% ============================================================
+% 3.18 RASTREABILIDADE
+% ============================================================
+
+\section{Rastreabilidade}
+
+A organização em camadas permite acompanhar o percurso dos dados desde
+sua origem até sua utilização nas análises estatísticas.
+
+A cadeia de processamento é:
+
+\begin{center}
+\texttt{Fonte}
+$\rightarrow$
+\texttt{Raw}
+$\rightarrow$
+\texttt{Processed}
+$\rightarrow$
+\texttt{Consolidated}
+$\rightarrow$
+\texttt{Análise estatística}
+\end{center}
+
+Essa estrutura permite distinguir:
+
+\begin{enumerate}
+    \item os dados originalmente obtidos;
+    \item os dados após tratamento e padronização;
+    \item a base consolidada utilizada nas análises;
+    \item as transformações realizadas especificamente para cada
+    procedimento estatístico.
+\end{enumerate}
+
+Consequentemente, alterações realizadas durante uma análise não
+modificam a estrutura original da base consolidada.
+
+% ============================================================
+% 3.19 RESULTADO
+% ============================================================
+
+\section{Resultado da Construção}
+
+Ao final da etapa de preparação e consolidação, foi obtida uma base
+contendo 610.643 observações e nove variáveis:
+
+\begin{center}
+\texttt{ano},\ 
+\texttt{uf},\ 
+\texttt{sexo},\ 
+\texttt{idade},\ 
+\texttt{cor\_raca},\ 
+\texttt{escolaridade},\ 
+\texttt{horas\_trab},\ 
+\texttt{renda},\ 
+\texttt{informal}.
+\end{center}
+
+A base apresenta 100\% de preenchimento nas variáveis avaliadas e não
+foram identificados valores negativos para idade, horas trabalhadas ou
+renda.
+
+Foram identificados 39.031 registros completamente idênticos. Esses
+registros não foram eliminados automaticamente, pois sua interpretação
+depende da unidade amostral e da estrutura dos microdados utilizados.
+
+A base consolidada encontra-se armazenada em:
+
+\begin{center}
+\texttt{data/consolidated/pnad\_consolidada.csv}
+\end{center}
+
+Essa estrutura constitui a referência para as etapas seguintes da
+investigação estatística, nas quais serão definidas as amostras
+analíticas, transformações e procedimentos específicos de acordo com o
+objetivo de cada análise.

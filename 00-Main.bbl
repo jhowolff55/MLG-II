@@ -1,0 +1,60 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[{Brasil} 2023]{Decreto11864_2023}
+\abntrefinfo{{Brasil}}{{Brasil}}{2023a}
+{{Brasil}. \emph{Decreto nº 11.864, de 27 de dezembro de 2023}. Brasília, DF: [s.n.], 2023.
+Dispõe sobre o valor do salário mínimo a vigorar a partir de 1º de janeiro de 2024. Acesso em: 23 nov. 2026.
+Dispon{\'\i}vel em: \url{https://www2.camara.leg.br/legin/fed/decret/2023/decreto-11864-27-dezembro-2023-795185-publicacaooriginal-170676-pe.html}.}
+
+\bibitem[{Brasil} 2023]{MP1172_2023}
+\abntrefinfo{{Brasil}}{{Brasil}}{2023b}
+{{Brasil}. \emph{Medida Provisória nº 1.172, de 1º de maio de 2023}. Brasília, DF: [s.n.], 2023.
+Dispõe sobre o valor do salário mínimo a vigorar a partir de 1º de maio de 2023. Acesso em: 23 nov. 2026.
+Dispon{\'\i}vel em: \url{https://www2.camara.leg.br/legin/fed/medpro/2023/medidaprovisoria-1172-1-maio-2023-794133-publicacaooriginal-167735-pe.html}.}
+
+\bibitem[{Brasil} 2024]{Decreto12342_2024}
+\abntrefinfo{{Brasil}}{{Brasil}}{2024}
+{{Brasil}. \emph{Decreto nº 12.342, de 30 de dezembro de 2024}. Brasília, DF: [s.n.], 2024.
+Dispõe sobre o valor do salário mínimo a vigorar a partir de 1º de janeiro de 2025. Acesso em: 23 nov. 2026.
+Dispon{\'\i}vel em: \url{https://www.planalto.gov.br/ccivil\_03/\_ato2023-2026/2024/decreto/d12342.htm}.}
+
+\bibitem[Hosmer, Lemeshow e Sturdivant 2013]{HosmerLemeshowSturdivant2013}
+\abntrefinfo{Hosmer, Lemeshow e Sturdivant}{HOSMER; LEMESHOW; STURDIVANT}{2013}
+{HOSMER, D.~W.; LEMESHOW, S.; STURDIVANT, R.~X. \emph{Applied Logistic Regression}. 3. ed. Hoboken: John Wiley \& Sons, 2013. Dispon{\'\i}vel em: \url{https://doi.org/10.1002/9781118548387}.}
+
+\bibitem[{Instituto Brasileiro de Geografia e Estatística} 2025]{IBGE_PNADC_2025}
+\abntrefinfo{{Instituto Brasileiro de Geografia e Estatística}}{{Instituto Brasileiro de Geografia e Estatística}}{2025}
+{{Instituto Brasileiro de Geografia e Estatística}. \emph{Pesquisa Nacional por Amostra de Domicílios Contínua: microdados e documentação}. Rio de Janeiro, 2025.
+Microdados e documentação da pesquisa. Acesso em: 23 nov. 2026.
+Dispon{\'\i}vel em: \url{https://www.ibge.gov.br/estatisticas/sociais/populacao/9171-pesquisa-nacional-por-amostra-de-domicilios-continua}.}
+
+\bibitem[Lumley 2010]{Lumley2010ComplexSurveys}
+\abntrefinfo{Lumley}{LUMLEY}{2010}
+{LUMLEY, T. \emph{Complex Surveys: A Guide to Analysis Using R}. Hoboken: John Wiley \& Sons, 2010.  (Wiley Series in Survey Methodology). Dispon{\'\i}vel em: \url{https://doi.org/10.1002/9780470580066}.}
+
+\bibitem[Lumley et al. 2026]{RsurveyPackage}
+\abntrefinfo{Lumley et al.}{LUMLEY et al.}{2026}
+{LUMLEY, T. et al. \emph{survey: Analysis of Complex Survey Samples}.
+[S.l.], 2026. Pacote para análise de amostras complexas. Conferir e registrar a versão efetivamente utilizada no ambiente R. Acesso em: 23 nov. 2026. Dispon{\'\i}vel em: \url{https://CRAN.R-project.org/package=survey}.}
+
+\bibitem[Lumley e Scott 2017]{LumleyScott2017}
+\abntrefinfo{Lumley e Scott}{LUMLEY; SCOTT}{2017}
+{LUMLEY, T.; SCOTT, A. Fitting regression models to survey data.
+\emph{Statistical Science}, v.~32, n.~2, p. 265--278, 2017.
+Dispon{\'\i}vel em: \url{https://doi.org/10.1214/16-STS605}.}
+
+\bibitem[McCullagh e Nelder 1989]{McCullaghNelder1989}
+\abntrefinfo{McCullagh e Nelder}{MCCULLAGH; NELDER}{1989}
+{MCCULLAGH, P.; NELDER, J.~A. \emph{Generalized Linear Models}. 2. ed. London: Chapman and Hall, 1989.}
+
+\bibitem[Rousseeuw e Croux 1993]{rousseeuw1993alternatives}
+\abntrefinfo{Rousseeuw e Croux}{ROUSSEEUW; CROUX}{1993}
+{ROUSSEEUW, P.~J.; CROUX, C. Alternatives to the median absolute deviation.
+\emph{Journal of the American Statistical association}, Taylor \& Francis, v.~88, n.~424, p. 1273--1283, 1993.}
+
+\end{thebibliography}

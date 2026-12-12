@@ -1,0 +1,468 @@
+% ============================================================
+% 02 — FONTES E DADOS
+% ESTUDO SOBRE RENDA E INFORMALIDADE NO MERCADO DE TRABALHO
+% ============================================================
+
+\chapter{Fontes e Dados}
+
+Este capítulo apresenta a fonte dos dados utilizados no estudo, bem
+como a definição do universo de análise, das variáveis estatísticas e
+da estrutura temporal adotada.
+
+O estudo utiliza microdados da \textbf{Pesquisa Nacional por Amostra de
+Domicílios Contínua (PNAD Contínua)}, produzida pelo
+\textbf{Instituto Brasileiro de Geografia e Estatística (IBGE)}. A
+pesquisa constitui a principal fonte de informação utilizada para
+caracterizar o mercado de trabalho brasileiro no presente estudo.
+
+A base foi construída a partir dos microdados referentes ao
+\textbf{quarto trimestre dos anos de 2023, 2024 e 2025}. A utilização do
+mesmo trimestre em diferentes anos permite comparar períodos
+equivalentes, reduzindo a influência de padrões sazonais associados ao
+calendário do mercado de trabalho.
+
+O conjunto inicial de informações contém variáveis relacionadas às
+características sociodemográficas dos indivíduos, à escolaridade, à
+situação de ocupação, à posição na ocupação, à renda e à jornada de
+trabalho.
+
+A partir dessas informações, será construída uma base analítica
+destinada à investigação da \textbf{informalidade no mercado de
+trabalho brasileiro} e de sua relação com características individuais,
+educacionais, geográficas e ocupacionais.
+
+% ============================================================
+% 2.1 FONTE INSTITUCIONAL
+% ============================================================
+
+\section{Fonte Institucional}
+
+Os dados utilizados são provenientes do
+\textbf{Instituto Brasileiro de Geografia e Estatística (IBGE)}, por
+meio dos microdados da PNAD Contínua.
+
+A utilização direta dos microdados disponibilizados pelo IBGE permite
+preservar a origem institucional das informações e possibilita a
+reprodução da etapa de aquisição dos dados.
+
+Os arquivos utilizados são armazenados inicialmente em sua forma
+bruta, antes da aplicação dos filtros e da construção das variáveis
+derivadas. Dessa forma, o projeto mantém uma separação entre os dados
+originalmente disponibilizados pela fonte e a base posteriormente
+preparada para a análise estatística.
+
+A identificação dos dados considera, sempre que aplicável:
+
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item instituição responsável;
+    \item pesquisa estatística;
+    \item ano e trimestre de referência;
+    \item variáveis selecionadas;
+    \item definição das variáveis;
+    \item categorias e respectivos rótulos;
+    \item unidade de medida;
+    \item procedimento de obtenção dos microdados.
+\end{itemize}
+
+Essas informações estabelecem a rastreabilidade necessária para que a
+base utilizada na análise possa ser reconstruída a partir da fonte
+original.
+
+% ============================================================
+% 2.2 PNAD CONTÍNUA
+% ============================================================
+
+\section{Pesquisa Nacional por Amostra de Domicílios Contínua}
+
+A PNAD Contínua é a principal fonte de dados utilizada neste estudo.
+
+Por meio de seus microdados, a pesquisa disponibiliza informações
+sobre características demográficas, educacionais e relacionadas à
+inserção dos indivíduos no mercado de trabalho.
+
+Sua estrutura permite analisar conjuntamente características dos
+indivíduos e informações relacionadas à sua condição de ocupação,
+posição na ocupação, rendimento e jornada de trabalho.
+
+No presente estudo, os microdados são utilizados para construir uma
+base individual destinada à modelagem estatística da informalidade e
+à investigação de seus possíveis fatores associados.
+
+A coleta é realizada para os quartos trimestres dos anos de
+\textbf{2023, 2024 e 2025}, constituindo três períodos anuais
+comparáveis.
+
+% ============================================================
+% 2.3 UNIDADE DE ANÁLISE
+% ============================================================
+
+\section{Unidade de Análise}
+
+A unidade fundamental de análise do estudo é o
+\textbf{indivíduo pertencente à população ocupada}.
+
+A definição desse universo é importante porque a variável resposta
+principal está relacionada à condição de formalidade ou informalidade
+da ocupação.
+
+Assim, o conjunto inicial de microdados não é utilizado integralmente
+na modelagem. A população analítica é construída por meio de critérios
+definidos a partir das variáveis disponibilizadas pela PNAD Contínua.
+
+São considerados indivíduos:
+
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item pertencentes à população ocupada;
+    \item com idade igual ou superior a 14 anos;
+    \item com informação válida para rendimento do trabalho;
+    \item com rendimento positivo;
+    \item com informação disponível sobre a posição na ocupação.
+\end{itemize}
+
+Esses critérios definem o universo sobre o qual será construída a
+variável resposta e evitam que indivíduos fora da população de
+interesse sejam incorporados à etapa de modelagem.
+
+% ============================================================
+% 2.4 HORIZONTE TEMPORAL
+% ============================================================
+
+\section{Horizonte Temporal}
+
+O estudo considera os quartos trimestres de \textbf{2023, 2024 e
+2025}.
+
+A escolha do mesmo trimestre em cada ano tem como objetivo favorecer a
+comparabilidade temporal entre os períodos analisados.
+
+Essa estratégia é particularmente relevante em estudos sobre mercado
+de trabalho, pois características como ocupação, rendimento e
+informalidade podem apresentar variações associadas à sazonalidade.
+
+O horizonte temporal adotado, portanto, não busca construir uma série
+temporal contínua de longo prazo, mas estabelecer três cortes anuais
+comparáveis para a investigação estatística da população ocupada.
+
+% ============================================================
+% 2.5 VARIÁVEL RESPOSTA
+% ============================================================
+
+\section{Variável Resposta}
+
+A principal variável resposta do estudo é a
+\textbf{informalidade da ocupação}.
+
+A variável é construída a partir da variável \texttt{VD4009}, que
+identifica a posição na ocupação e a categoria do trabalhador.
+
+As categorias consideradas informais são:
+
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item empregado no setor privado sem carteira de trabalho assinada;
+    \item trabalhador doméstico sem carteira de trabalho assinada;
+    \item empregado no setor público sem carteira de trabalho assinada;
+    \item conta própria;
+    \item trabalhador familiar auxiliar.
+\end{itemize}
+
+A partir dessas categorias, é construída uma variável binária
+denominada \texttt{informal}, com dois níveis:
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Categoria} & \textbf{Definição} \\
+\hline
+Formal & trabalhador classificado como formal \\
+Informal & trabalhador classificado como informal
+\end{tabular}
+\end{center}
+
+Essa variável será utilizada posteriormente como variável resposta nos
+modelos de regressão logística.
+
+A classificação é realizada a partir da posição na ocupação observada
+nos microdados, mantendo-se a correspondência entre a classificação
+adotada no estudo e as categorias disponibilizadas pela PNAD Contínua.
+
+% ============================================================
+% 2.6 RENDA
+% ============================================================
+
+\section{Rendimento do Trabalho}
+
+O rendimento constitui uma das principais variáveis quantitativas do
+estudo.
+
+A variável utilizada é derivada de \texttt{VD4020}, correspondente ao
+rendimento do trabalho, sendo posteriormente denominada
+\texttt{renda} na base analítica.
+
+Para garantir sua utilização como variável quantitativa válida, são
+consideradas apenas observações com rendimento observado e positivo.
+
+A renda poderá ser utilizada como variável resposta ou explicativa em
+diferentes especificações do estudo, conforme a definição do problema
+estatístico e a adequação do modelo considerado.
+
+Sua distribuição será investigada na etapa de análise exploratória,
+uma vez que variáveis de rendimento podem apresentar assimetria,
+dispersão elevada e valores extremos.
+
+% ============================================================
+% 2.7 VARIÁVEIS EXPLICATIVAS
+% ============================================================
+
+\section{Variáveis Explicativas}
+
+Além da variável resposta e do rendimento, são consideradas
+características individuais, geográficas, educacionais e relacionadas
+à jornada de trabalho.
+
+As principais variáveis selecionadas são apresentadas a seguir.
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Variável} & \textbf{Origem} & \textbf{Descrição} \\
+\hline
+UF & UF & Unidade da Federação \\
+Sexo & V2007 & Sexo do indivíduo \\
+Idade & V2009 & Idade em anos \\
+Cor/Raça & V2010 & Cor ou raça declarada \\
+Escolaridade & VD3004 & Nível de escolaridade \\
+Horas de trabalho & VD4031 & Horas habitualmente trabalhadas \\
+Renda & VD4020 & Rendimento do trabalho \\
+Informalidade & VD4009 & Classificação formal/informal
+\end{tabular}
+\end{center}
+
+Essas variáveis foram selecionadas por representarem diferentes
+dimensões potencialmente associadas à inserção dos indivíduos no
+mercado de trabalho.
+
+A utilização conjunta dessas características permitirá avaliar, na
+etapa de modelagem, a associação entre atributos individuais e
+ocupacionais e a probabilidade de informalidade.
+
+% ============================================================
+% 2.8 ESTRUTURA DAS VARIÁVEIS
+% ============================================================
+
+\section{Estrutura das Variáveis}
+
+As variáveis utilizadas apresentam diferentes naturezas estatísticas.
+
+A idade e o número de horas trabalhadas são variáveis quantitativas,
+enquanto sexo, cor ou raça, escolaridade, unidade da Federação e
+informalidade possuem natureza categórica.
+
+A variável \texttt{informal} apresenta particular importância por ser
+uma variável binária, característica que fundamenta a utilização da
+regressão logística como uma das abordagens centrais do estudo.
+
+A classificação das variáveis não implica, nesta etapa, uma definição
+antecipada de todos os modelos. A escolha definitiva das variáveis
+explicativas e de suas possíveis transformações será realizada após a
+análise exploratória e considerando os fundamentos estatísticos do
+modelo escolhido.
+
+% ============================================================
+% 2.9 SELEÇÃO DAS VARIÁVEIS
+% ============================================================
+
+\section{Critérios de Seleção das Variáveis}
+
+A seleção inicial das variáveis considera sua relevância para o
+problema de pesquisa, sua disponibilidade nos microdados e sua
+capacidade de representar características relacionadas à inserção no
+mercado de trabalho.
+
+Foram priorizadas informações que permitem caracterizar:
+
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item características demográficas dos indivíduos;
+    \item localização geográfica;
+    \item escolaridade;
+    \item condição e posição na ocupação;
+    \item rendimento do trabalho;
+    \item jornada de trabalho.
+\end{itemize}
+
+A seleção realizada nesta etapa corresponde ao conjunto inicial de
+variáveis do estudo. A especificação definitiva dos modelos será
+estabelecida posteriormente, após a análise exploratória e a avaliação
+da contribuição estatística e conceitual das covariáveis.
+
+% ============================================================
+% 2.10 DADOS BRUTOS E DADOS ANALÍTICOS
+% ============================================================
+
+\section{Dados Brutos e Dados Analíticos}
+
+O projeto distingue explicitamente os microdados originais da base
+utilizada para a análise estatística.
+
+Os \textbf{dados brutos} correspondem às informações obtidas
+diretamente da PNAD Contínua, preservadas sem aplicação dos filtros
+analíticos.
+
+A partir desses dados é construída uma camada de
+\textbf{dados processados}, na qual são aplicados os critérios de
+seleção da população de interesse e construídas as variáveis derivadas.
+
+Finalmente, os dados processados são organizados em uma
+\textbf{base consolidada}, destinada às etapas posteriores de análise
+exploratória, ajuste, diagnóstico e validação dos modelos.
+
+A estrutura pode ser representada por:
+
+\begin{center}
+\textbf{Microdados PNAD Contínua}
+$\rightarrow$
+\textbf{Dados Processados}
+$\rightarrow$
+\textbf{Base Consolidada}
+$\rightarrow$
+\textbf{Análise Estatística}
+\end{center}
+
+Essa separação permite preservar a rastreabilidade entre a informação
+original e a base efetivamente utilizada na modelagem.
+
+% ============================================================
+% 2.11 METADADOS
+% ============================================================
+
+\section{Metadados}
+
+Os metadados das variáveis são considerados parte integrante da
+documentação do estudo.
+
+Para cada variável utilizada, devem ser preservadas, sempre que
+disponíveis, informações como:
+
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item código original da variável;
+    \item nome utilizado na base analítica;
+    \item descrição;
+    \item categorias e respectivos rótulos;
+    \item tipo estatístico;
+    \item unidade de medida;
+    \item período de referência;
+    \item origem institucional.
+\end{itemize}
+
+A preservação dessas informações permite interpretar corretamente as
+variáveis e reduz o risco de ambiguidades durante as etapas de análise
+e reprodução do estudo.
+
+% ============================================================
+% 2.12 REPRODUTIBILIDADE DA AQUISIÇÃO
+% ============================================================
+
+\section{Reprodutibilidade da Aquisição dos Dados}
+
+A aquisição dos dados foi estruturada de forma programática utilizando
+a linguagem \textbf{R} e o pacote \texttt{PNADcIBGE}.
+
+Para cada ano analisado, os microdados correspondentes ao quarto
+trimestre são obtidos ou recuperados a partir de um mecanismo de
+\textit{cache} local.
+
+Os arquivos originais utilizados na etapa de aquisição são armazenados
+na estrutura:
+
+\begin{center}
+\texttt{data/raw/}
+\end{center}
+
+Essa organização permite evitar downloads desnecessários e, ao mesmo
+tempo, preservar uma cópia dos dados utilizados no estudo.
+
+A utilização de código para a aquisição e organização dos dados
+contribui para a reprodutibilidade do processo, reduzindo a
+dependência de procedimentos manuais.
+
+% ============================================================
+% 2.13 LIMITES DOS DADOS
+% ============================================================
+
+\section{Limites dos Dados}
+
+Os dados utilizados representam uma amostra da população brasileira
+obtida por meio de uma pesquisa amostral.
+
+Consequentemente, as observações disponíveis não devem ser
+interpretadas como um censo da população ocupada.
+
+Além disso, a variável de informalidade construída neste estudo
+representa uma classificação operacional baseada nas categorias de
+posição na ocupação disponíveis na PNAD Contínua.
+
+Essa classificação deve ser interpretada de acordo com as definições
+da fonte e com os critérios adotados no processamento dos dados.
+
+Da mesma forma, a utilização de informações referentes aos quartos
+trimestres de 2023 a 2025 estabelece um recorte temporal específico e
+não pretende representar integralmente a evolução histórica da
+informalidade no Brasil.
+
+Essas características serão consideradas na interpretação dos
+resultados e na discussão das limitações do estudo.
+
+% ============================================================
+% 2.14 TRANSIÇÃO PARA O TRATAMENTO
+% ============================================================
+
+\section{Transição para o Tratamento e Auditoria}
+
+A identificação da fonte e das variáveis estabelece a estrutura
+documental necessária para o estudo, mas não garante que os dados
+estejam imediatamente adequados à modelagem.
+
+Os microdados precisam ser submetidos a procedimentos de seleção,
+verificação e transformação para que seja construído o universo
+analítico definido no projeto.
+
+A etapa seguinte será responsável por documentar esses procedimentos,
+incluindo a seleção da população ocupada, o critério de idade, o
+tratamento do rendimento, a construção da variável de informalidade e
+a organização da base consolidada.
+
+Dessa forma, mantém-se uma distinção entre:
+
+\begin{center}
+\textbf{``Qual é a origem do dado?''}
+$\neq$
+\textbf{``Como o dado foi preparado para a análise?''}
+\end{center}
+
+A primeira questão é tratada neste capítulo, enquanto a segunda será
+desenvolvida no capítulo de tratamento e engenharia dos dados.
+
+% ============================================================
+% CONSIDERAÇÕES FINAIS
+% ============================================================
+
+\section{Considerações Finais}
+
+Os dados deste estudo são provenientes dos microdados da PNAD Contínua,
+disponibilizados pelo IBGE, e correspondem aos quartos trimestres de
+2023, 2024 e 2025.
+
+O universo analítico é constituído por indivíduos ocupados com idade
+igual ou superior a 14 anos, rendimento do trabalho positivo e
+informação válida quanto à posição na ocupação.
+
+A partir dessas informações são construídas variáveis relacionadas à
+renda, características sociodemográficas, escolaridade, localização e
+jornada de trabalho, além da variável binária de informalidade que
+constitui o principal desfecho de interesse.
+
+A organização dos dados em camadas de dados brutos, processados e
+consolidados estabelece uma estrutura de rastreabilidade entre a fonte
+original e a base utilizada na análise estatística.
+
+Com a definição das fontes, do universo e das variáveis, a etapa
+seguinte passa a concentrar-se no tratamento e na auditoria dos
+microdados, documentando de forma reprodutível as transformações
+necessárias para a construção da base analítica.

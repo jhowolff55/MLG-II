@@ -1,0 +1,605 @@
+% ============================================================
+% CAPÍTULO 5 -- ANÁLISE DESCRITIVA
+% ============================================================
+
+\chapter{Análise descritiva}
+
+\label{cap:analise-descritiva}
+
+A análise descritiva constitui a primeira etapa da investigação
+estatística e tem como finalidade caracterizar a população estudada,
+identificar padrões de distribuição das variáveis e avaliar possíveis
+relações entre renda, informalidade e características
+sociodemográficas e ocupacionais dos indivíduos.
+
+Esta etapa é particularmente importante para a especificação posterior
+dos Modelos Lineares Generalizados (MLG), uma vez que permite avaliar,
+antes da estimação dos modelos, a natureza das variáveis, a presença de
+assimetria, dispersão, valores extremos e possíveis associações entre
+as variáveis de interesse.
+
+A análise foi realizada considerando os dados da PNAD Contínua
+referentes ao período de 2023 a 2025. A população analisada é composta
+pelos indivíduos que atendem aos critérios de seleção definidos na
+etapa de tratamento e consolidação da base.
+
+% ============================================================
+\section{Caracterização da população analisada}
+% ============================================================
+
+A caracterização inicial da amostra considera as principais variáveis
+sociodemográficas utilizadas na investigação: ano de referência,
+sexo, cor ou raça e escolaridade.
+
+Essa caracterização permite verificar a composição da população
+analisada e avaliar se existem alterações relevantes na estrutura da
+amostra ao longo do período estudado.
+
+% ------------------------------------------------------------
+\subsection{Distribuição por ano}
+% ------------------------------------------------------------
+
+A distribuição das observações segundo o ano de referência é
+apresentada na Figura~\ref{fig:dist-ano}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/01_distribuicao_ano.png}
+    \caption{Distribuição das observações segundo o ano de referência.}
+    \label{fig:dist-ano}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A distribuição anual apresenta a composição temporal da base utilizada
+na análise. A manutenção de uma quantidade suficientemente elevada de
+observações nos diferentes anos é importante para que comparações
+temporais possam ser realizadas sem que eventuais diferenças sejam
+atribuídas exclusivamente a alterações no tamanho da amostra.
+
+A análise temporal também será utilizada posteriormente para verificar
+se os padrões observados para renda e informalidade permanecem
+relativamente estáveis ou apresentam alterações ao longo do período.
+
+% ------------------------------------------------------------
+\subsection{Distribuição segundo sexo}
+% ------------------------------------------------------------
+
+A composição da população segundo sexo é apresentada na
+Figura~\ref{fig:dist-sexo}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {resultados/graficos/02_distribuicao_sexo.png}
+    \caption{Distribuição da população segundo sexo.}
+    \label{fig:dist-sexo}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A variável sexo será posteriormente considerada como uma variável
+explicativa na modelagem. Sua inclusão é motivada pela possibilidade
+de diferenças sistemáticas na distribuição da renda e na inserção
+ocupacional entre os grupos.
+
+% ------------------------------------------------------------
+\subsection{Distribuição segundo cor ou raça}
+% ------------------------------------------------------------
+
+A distribuição segundo cor ou raça é apresentada na
+Figura~\ref{fig:dist-cor-raca}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/03_distribuicao_cor_raca.png}
+    \caption{Distribuição da população segundo cor ou raça.}
+    \label{fig:dist-cor-raca}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A composição segundo cor ou raça fornece uma dimensão adicional para
+a caracterização da população e permite investigar, na etapa de
+modelagem, se diferenças observadas na renda permanecem após o
+controle por outras características individuais e ocupacionais.
+
+% ------------------------------------------------------------
+\subsection{Distribuição segundo escolaridade}
+% ------------------------------------------------------------
+
+A distribuição da população segundo escolaridade é apresentada na
+Figura~\ref{fig:dist-escolaridade}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/04_distribuicao_escolaridade.png}
+    \caption{Distribuição da população segundo nível de escolaridade.}
+    \label{fig:dist-escolaridade}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A escolaridade constitui uma variável de particular interesse para o
+estudo da renda do trabalho. Em termos econômicos, níveis mais elevados
+de escolaridade podem estar associados a maior qualificação e,
+consequentemente, a diferentes níveis de remuneração.
+
+Na etapa de modelagem, essa variável será avaliada como possível
+preditor da renda e também como fator associado à probabilidade de
+inserção informal.
+
+% ============================================================
+\section{Caracterização da informalidade}
+% ============================================================
+
+A informalidade constitui uma das principais variáveis de interesse
+deste estudo. Sua análise descritiva permite identificar a proporção de
+indivíduos classificados como informais e verificar como essa
+característica se distribui entre os diferentes grupos da população.
+
+% ------------------------------------------------------------
+\subsection{Distribuição geral da informalidade}
+% ------------------------------------------------------------
+
+A distribuição geral da informalidade é apresentada na
+Figura~\ref{fig:dist-informalidade}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {resultados/graficos/05_distribuicao_informalidade.png}
+    \caption{Distribuição da população segundo situação de informalidade.}
+    \label{fig:dist-informalidade}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A variável de informalidade apresenta natureza categórica binária,
+sendo posteriormente utilizada como variável resposta em uma etapa
+específica da modelagem. Essa característica será relevante para a
+escolha da família e da função de ligação apropriadas no MLG.
+
+A distribuição apresentada na Figura~\ref{fig:dist-informalidade}
+constitui, portanto, uma primeira evidência sobre a frequência dos
+indivíduos pertencentes a cada situação ocupacional.
+
+% ------------------------------------------------------------
+\subsection{Informalidade segundo ano}
+% ------------------------------------------------------------
+
+A evolução da informalidade entre os anos analisados é apresentada na
+Figura~\ref{fig:informal-ano}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/06_informalidade_por_ano.png}
+    \caption{Informalidade segundo ano de referência.}
+    \label{fig:informal-ano}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A comparação temporal permite verificar se a informalidade apresenta
+comportamento aproximadamente constante ou se existem mudanças
+relevantes ao longo do período.
+
+Esse comportamento é importante para a modelagem, pois diferenças
+temporais podem justificar a inclusão do ano como variável explicativa
+ou variável de controle.
+
+% ------------------------------------------------------------
+\subsection{Informalidade segundo sexo}
+% ------------------------------------------------------------
+
+A distribuição da informalidade segundo sexo é apresentada na
+Figura~\ref{fig:informal-sexo}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]
+    {resultados/graficos/07_informalidade_por_sexo.png}
+    \caption{Informalidade segundo sexo.}
+    \label{fig:informal-sexo}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A comparação entre os grupos permite identificar possíveis diferenças
+na inserção ocupacional. Entretanto, diferenças descritivas não devem
+ser interpretadas isoladamente como efeitos causais, uma vez que podem
+estar associadas a outras características observadas ou não observadas.
+
+% ------------------------------------------------------------
+\subsection{Informalidade segundo escolaridade}
+% ------------------------------------------------------------
+
+A relação entre escolaridade e informalidade é apresentada na
+Figura~\ref{fig:informal-escolaridade}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/08_informalidade_por_escolaridade.png}
+    \caption{Informalidade segundo nível de escolaridade.}
+    \label{fig:informal-escolaridade}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A distribuição apresentada permite avaliar se a informalidade está
+concentrada em determinados níveis de escolaridade. Essa evidência
+descritiva será utilizada posteriormente para orientar a especificação
+do modelo de probabilidade de informalidade.
+
+% ============================================================
+\section{Distribuição da renda do trabalho}
+% ============================================================
+
+A renda do trabalho constitui a principal variável resposta contínua
+considerada na segunda etapa da investigação. Antes da especificação do
+modelo, é necessário avaliar sua distribuição, assimetria,
+variabilidade e presença de valores extremos.
+
+% ------------------------------------------------------------
+\subsection{Renda segundo informalidade}
+% ------------------------------------------------------------
+
+A distribuição da renda segundo a situação de informalidade é
+apresentada na Figura~\ref{fig:renda-informal}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/09_renda_por_informalidade.png}
+    \caption{Distribuição da renda segundo situação de informalidade.}
+    \label{fig:renda-informal}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A comparação entre os grupos fornece uma primeira evidência sobre
+possíveis diferenças na distribuição da renda entre trabalhadores
+formais e informais.
+
+A existência de diferenças entre as distribuições, entretanto, não
+implica necessariamente que a informalidade seja responsável pela
+diferença observada, uma vez que os grupos também podem apresentar
+composições distintas quanto à escolaridade, idade, sexo, jornada de
+trabalho e demais características.
+
+% ------------------------------------------------------------
+\subsection{Renda segundo sexo}
+% ------------------------------------------------------------
+
+A distribuição da renda segundo sexo é apresentada na
+Figura~\ref{fig:renda-sexo}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/10_renda_por_sexo.png}
+    \caption{Distribuição da renda segundo sexo.}
+    \label{fig:renda-sexo}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A análise permite identificar diferenças na localização e na dispersão
+da renda entre os grupos.
+
+Essas diferenças serão posteriormente avaliadas de maneira
+multivariada, de modo a verificar se permanecem após o controle pelas
+demais variáveis explicativas.
+
+% ------------------------------------------------------------
+\subsection{Renda segundo escolaridade}
+% ------------------------------------------------------------
+
+A relação entre renda e escolaridade é apresentada na
+Figura~\ref{fig:renda-escolaridade}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/11_renda_por_escolaridade.png}
+    \caption{Distribuição da renda segundo escolaridade.}
+    \label{fig:renda-escolaridade}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A análise descritiva sugere a existência de diferenças na distribuição
+da renda entre os níveis de escolaridade. Essa variável, portanto,
+apresenta potencial relevância para a especificação do modelo de renda.
+
+% ------------------------------------------------------------
+\subsection{Evolução temporal da renda}
+% ------------------------------------------------------------
+
+A evolução da renda ao longo dos anos é apresentada na
+Figura~\ref{fig:renda-ano}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/12_renda_por_ano.png}
+    \caption{Distribuição da renda segundo ano de referência.}
+    \label{fig:renda-ano}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A análise temporal permite avaliar possíveis mudanças na localização
+da distribuição da renda durante o período estudado.
+
+% ============================================================
+\section{Características ocupacionais}
+% ============================================================
+
+Além das características sociodemográficas, foram analisadas
+variáveis diretamente relacionadas à inserção ocupacional, com
+destaque para a jornada de trabalho e a idade.
+
+% ------------------------------------------------------------
+\subsection{Horas trabalhadas segundo informalidade}
+% ------------------------------------------------------------
+
+A distribuição das horas habitualmente trabalhadas segundo
+informalidade é apresentada na Figura~\ref{fig:horas-informal}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/13_horas_por_informalidade.png}
+    \caption{Horas trabalhadas segundo situação de informalidade.}
+    \label{fig:horas-informal}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A jornada de trabalho apresenta potencial relação com a renda,
+uma vez que maior quantidade de horas trabalhadas pode estar associada
+a maior rendimento mensal. Entretanto, essa relação pode variar
+segundo a situação de informalidade e demais características
+ocupacionais.
+
+% ------------------------------------------------------------
+\subsection{Idade segundo informalidade}
+% ------------------------------------------------------------
+
+A distribuição da idade segundo informalidade é apresentada na
+Figura~\ref{fig:idade-informal}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/14_idade_por_informalidade.png}
+    \caption{Distribuição da idade segundo situação de informalidade.}
+    \label{fig:idade-informal}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A idade pode estar relacionada tanto à experiência no mercado de
+trabalho quanto à probabilidade de inserção formal ou informal.
+Portanto, sua inclusão na análise multivariada pode contribuir para
+reduzir possíveis efeitos de composição.
+
+% ------------------------------------------------------------
+\subsection{Distribuição da idade}
+% ------------------------------------------------------------
+
+A distribuição geral da idade é apresentada na
+Figura~\ref{fig:dist-idade}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/15_distribuicao_idade.png}
+    \caption{Distribuição da idade da população analisada.}
+    \label{fig:dist-idade}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Distribuição das horas trabalhadas}
+% ------------------------------------------------------------
+
+A distribuição das horas trabalhadas é apresentada na
+Figura~\ref{fig:dist-horas}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/16_distribuicao_horas.png}
+    \caption{Distribuição das horas habitualmente trabalhadas.}
+    \label{fig:dist-horas}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+% ============================================================
+\section{Avaliação da distribuição da renda}
+% ============================================================
+
+A distribuição da renda merece uma avaliação específica devido à
+possibilidade de assimetria e heterogeneidade da variância.
+
+% ------------------------------------------------------------
+\subsection{Distribuição da renda}
+% ------------------------------------------------------------
+
+A distribuição empírica da renda é apresentada na
+Figura~\ref{fig:dist-renda}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/17_distribuicao_renda.png}
+    \caption{Distribuição da renda do trabalho.}
+    \label{fig:dist-renda}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A distribuição apresenta características que devem ser consideradas
+na escolha da distribuição de probabilidade utilizada no MLG. Em
+particular, a assimetria positiva e a presença de valores elevados são
+características frequentes em variáveis de rendimento.
+
+% ------------------------------------------------------------
+\subsection{Transformação logarítmica da renda}
+% ------------------------------------------------------------
+
+Como análise complementar, foi avaliada a distribuição do logaritmo
+da renda, apresentada na Figura~\ref{fig:renda-log}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {resultados/graficos/18_distribuicao_renda_log.png}
+    \caption{Distribuição do logaritmo da renda do trabalho.}
+    \label{fig:renda-log}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A transformação logarítmica reduz a influência relativa dos valores
+extremos e permite avaliar se a distribuição apresenta comportamento
+mais próximo de uma distribuição aproximadamente simétrica.
+
+Essa avaliação não determina, isoladamente, a distribuição a ser
+adotada no MLG. A decisão deverá considerar também a natureza da
+variável resposta, os resíduos e os critérios de diagnóstico do modelo.
+
+% ============================================================
+\section{Evolução conjunta da informalidade e da renda}
+% ============================================================
+
+Após a análise individual das principais variáveis, são avaliadas
+relações conjuntas entre informalidade, renda e características
+sociodemográficas.
+
+% ------------------------------------------------------------
+\subsection{Renda média e mediana segundo ano}
+% ------------------------------------------------------------
+
+A evolução da média e da mediana da renda é apresentada na
+Figura~\ref{fig:renda-media-mediana}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {resultados/graficos/19_renda_media_mediana_ano.png}
+    \caption{Renda média e mediana segundo ano de referência.}
+    \label{fig:renda-media-mediana}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A comparação entre média e mediana é particularmente útil para
+avaliar a assimetria da distribuição da renda. Diferenças elevadas
+entre essas medidas indicam que valores extremos podem exercer
+influência relevante sobre a média.
+
+% ------------------------------------------------------------
+\subsection{Informalidade segundo sexo e ano}
+% ------------------------------------------------------------
+
+A evolução da informalidade segundo sexo e ano é apresentada na
+Figura~\ref{fig:informal-sexo-ano}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {resultados/graficos/20_informalidade_sexo_ano.png}
+    \caption{Informalidade segundo sexo e ano.}
+    \label{fig:informal-sexo-ano}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A análise conjunta permite verificar se as diferenças observadas entre
+os grupos permanecem relativamente constantes ao longo do tempo.
+
+% ------------------------------------------------------------
+\subsection{Informalidade segundo escolaridade e ano}
+% ------------------------------------------------------------
+
+A relação entre escolaridade, informalidade e ano é apresentada na
+Figura~\ref{fig:informal-escolaridade-ano}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {resultados/graficos/21_informalidade_escolaridade_ano.png}
+    \caption{Informalidade segundo escolaridade e ano.}
+    \label{fig:informal-escolaridade-ano}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+Esse resultado contribui para avaliar a necessidade de considerar
+simultaneamente escolaridade e tempo na especificação do modelo de
+informalidade.
+
+% ============================================================
+\section{Associação entre as variáveis quantitativas}
+% ============================================================
+
+Para complementar a análise gráfica, foram avaliadas as associações
+entre as principais variáveis quantitativas por meio do coeficiente de
+correlação de Spearman.
+
+O coeficiente de Spearman é adequado para avaliar associações
+monotônicas sem exigir que as variáveis apresentem distribuição normal.
+A matriz obtida é apresentada na Figura~\ref{fig:cor-spearman}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {resultados/graficos/22_matriz_correlacao_spearman.png}
+    \caption{Matriz de correlação de Spearman entre as variáveis quantitativas.}
+    \label{fig:cor-spearman}
+    \fonte{Elaborado pelo autor a partir dos dados da PNAD Contínua.}
+\end{figure}
+
+A matriz de correlação permite identificar associações preliminares
+entre idade, renda e horas trabalhadas. Essas associações não devem
+ser interpretadas como efeitos causais, mas podem auxiliar na
+identificação de relações que serão investigadas de forma
+multivariada.
+
+% ============================================================
+\section{Síntese dos resultados descritivos}
+% ============================================================
+
+A análise descritiva permite estabelecer algumas conclusões
+importantes para a etapa de modelagem.
+
+Primeiramente, a informalidade apresenta distribuição que pode variar
+segundo características sociodemográficas, especialmente sexo,
+escolaridade e idade. Essas diferenças justificam a investigação de
+um modelo que permita estimar a associação entre essas características
+e a probabilidade de inserção informal.
+
+Em segundo lugar, a renda apresenta uma distribuição assimétrica,
+com diferença potencialmente relevante entre média e mediana e
+presença de valores elevados. Essa característica deve ser considerada
+na definição da família de distribuição e da função de ligação do
+modelo de renda.
+
+Além disso, as análises indicam que renda, informalidade, escolaridade,
+idade e jornada de trabalho apresentam relações que não devem ser
+avaliadas isoladamente. A análise multivariada torna-se, portanto,
+necessária para avaliar a associação entre essas variáveis
+condicionada às demais características observadas.
+
+Os resultados descritivos conduzem, dessa forma, à seguinte estratégia
+de modelagem:
+
+\begin{enumerate}
+    \item modelar a probabilidade de informalidade como variável
+    resposta binária;
+
+    \item modelar a renda do trabalho como variável resposta contínua,
+    considerando sua assimetria e dispersão;
+
+    \item avaliar o papel de sexo, idade, escolaridade, horas
+    trabalhadas e ano como variáveis explicativas;
+
+    \item investigar possíveis relações não lineares ou efeitos de
+    interação quando houver evidência estatística e substantiva;
+
+    \item avaliar a adequação dos modelos por meio de diagnósticos dos
+    resíduos, medidas de ajuste e critérios de seleção de modelos.
+\end{enumerate}
+
+Assim, a análise descritiva não constitui apenas uma etapa exploratória,
+mas fornece a base empírica para a especificação dos Modelos Lineares
+Generalizados apresentados no capítulo seguinte.

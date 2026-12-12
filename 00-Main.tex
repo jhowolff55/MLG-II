@@ -1,0 +1,638 @@
+\documentclass[
+    12pt,
+    openright,
+    oneside,
+    a4paper,
+    brazilian
+]{abntex2}
+
+% ============================================================
+% PACOTES
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% Fundo de página
+\usepackage{eso-pic}
+
+% Elementos gráficos e tipográficos
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\usepackage{float}
+
+% Cabeçalho e rodapé
+\usepackage{fancyhdr}
+
+% Tabelas
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+
+% Matemática
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+
+% Caixas
+\usepackage{mdframed}
+
+% Ícones
+\usepackage{fontawesome5}
+
+% Referências
+\usepackage[brazilian,hyperpageref]{backref}
+\usepackage[alf]{abntex2cite}
+
+
+% ============================================================
+% CONFIGURAÇÕES GERAIS
+% ============================================================
+
+\renewcommand{\familydefault}{\sfdefault}
+
+
+% ============================================================
+% CORES
+% ============================================================
+
+\definecolor{azulescuro}{RGB}{45,55,110}
+\definecolor{azulclaro}{RGB}{80,120,185}
+\definecolor{sepia}{RGB}{93,83,78}
+
+
+% ============================================================
+% PARÁGRAFOS
+% ============================================================
+
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+
+% ============================================================
+% MARGENS
+% ============================================================
+
+\setlrmarginsandblock{2.5cm}{2cm}{*}
+\setulmarginsandblock{3cm}{3cm}{*}
+\checkandfixthelayout
+
+
+% ============================================================
+% FUNDO DE TODAS AS PÁGINAS
+% ============================================================
+
+\AddToShipoutPictureBG{%
+    \AtPageLowerLeft{%
+        \includegraphics[
+            width=\paperwidth,
+            height=\paperheight
+        ]{Imagens/transferir.jpg}%
+    }%
+}
+
+
+% ============================================================
+% RODAPÉ INSTITUCIONAL
+% ============================================================
+
+\newcommand{\rodapeinstitucional}{%
+    \begin{minipage}{\paperwidth}
+        \centering
+        \sffamily
+        \setlength{\parindent}{0pt}
+        \setlength{\parskip}{0pt}
+        \setlength{\baselineskip}{9pt}
+
+        {\color{azulescuro}\bfseries
+        \fontsize{8.2}{9}\selectfont
+        INSTITUTO DE CIÊNCIAS MATEMÁTICAS E DE COMPUTAÇÃO -- USP
+        }\par
+
+        {\fontsize{7.2}{8}\selectfont
+        Avenida Trabalhador São Carlense, 400 -- Centro
+        \;|\;
+        CEP: 13566-590
+        \;|\;
+        São Carlos -- SP
+        }\par
+
+        {\fontsize{7.5}{8.5}\selectfont
+        {\color{azulescuro}\faPhone}
+        \; USP (ICMC) +55 (16) 3373-9639
+        \quad
+        {\color{azulescuro}|\;}
+        {\color{azulescuro}\faPhone}
+        \; AUTOR +55 (16) 98222-1125
+        \quad
+        {\color{azulescuro}|\;}
+        {\color{azulescuro}\faEnvelope}
+        \quad
+        {\color{azulescuro}\faFacebookF}
+        \quad
+        {\color{azulescuro}\faYoutube}
+        \quad
+        {\color{azulescuro}\faTwitter}
+        }
+
+    \end{minipage}%
+}
+
+
+% ============================================================
+% POSICIONAMENTO DO RODAPÉ
+% ============================================================
+
+\AddToShipoutPictureFG{%
+    \AtPageLowerLeft{%
+        \raisebox{0.7cm}{%
+            \makebox[\paperwidth][c]{%
+                \rodapeinstitucional
+            }%
+        }%
+    }%
+}
+
+
+% ============================================================
+% INFORMAÇÕES DO DOCUMENTO
+% ============================================================
+
+\titulo{Renda e Informalidade no Brasil: Uma Aplicação de Modelos Lineares Generalizados}
+
+\autor{Jhonatan Willian dos Santos}
+
+\local{São Carlos -- SP}
+
+\data{Agosto 2026}
+
+\instituicao{
+    ICMC -- Instituto de Ciências Matemáticas e de Computação (USP)
+}
+
+
+% ============================================================
+% CAPA
+% ============================================================
+
+\renewcommand{\imprimircapa}{%
+    \begin{capa}
+
+        \begin{center}
+
+            % ------------------------------------------------
+            % Tipo do documento
+            % ------------------------------------------------
+
+            {\ABNTEXchapterfont\bfseries\large
+            RELATÓRIO DE ACOMPANHAMENTO
+            }
+
+            \vfill
+
+            % ------------------------------------------------
+            % Título
+            % ------------------------------------------------
+
+            {\ABNTEXchapterfont\bfseries\LARGE
+            \imprimirtitulo
+            }
+
+            \medskip
+
+            % ------------------------------------------------
+            % Data
+            % ------------------------------------------------
+
+            {\ABNTEXchapterfont\Large
+            \imprimirdata
+            }
+
+            \vfill
+
+            % ------------------------------------------------
+            % Disciplina
+            % ------------------------------------------------
+
+            {\ABNTEXchapterfont\large
+                \textbf{SME0823 - Modelos de Regressão e Aprendizado Supervisionado II}
+
+                \vspace{0.3cm}
+
+                \textbf{Prof. Dr. Vicente Garibay Cancho}
+            }
+
+            \vfill
+
+            % ------------------------------------------------
+            % Autor
+            % ------------------------------------------------
+
+            {\ABNTEXchapterfont\large
+                \textbf{\imprimirautor}
+
+                \vspace{0.3cm}
+
+                {NUSP: 13836091}
+            }
+
+            \vfill
+
+            % ------------------------------------------------
+            % Logotipo
+            % ------------------------------------------------
+
+            \includegraphics[
+                width=.15\linewidth
+            ]{Imagens/logo-icmc.png}
+
+        \end{center}
+
+    \end{capa}%
+}
+
+
+% ============================================================
+% CONFIGURAÇÕES DO PDF
+% ============================================================
+
+\makeatletter
+
+\hypersetup{
+    pdftitle={\@title},
+    pdfauthor={\@author},
+    pdfcreator={LaTeX},
+    pdfkeywords={regressão, estatística, modelos estatísticos},
+    colorlinks=true,
+    linkcolor=azulescuro,
+    citecolor=azulescuro,
+    urlcolor=azulescuro,
+    bookmarksdepth=4
+}
+
+\makeatother
+
+
+% ============================================================
+% CABEÇALHO E RODAPÉ
+% ============================================================
+
+% ------------------------------------------------------------
+% Estilo principal
+% ------------------------------------------------------------
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+
+% ============================================================
+% FORMATAÇÃO DO NOME DOS CAPÍTULOS
+% ============================================================
+
+\makeatletter
+
+\renewcommand{\chaptermark}[1]{%
+    \markboth{%
+        \ifnum\value{chapter}<10
+            0\thechapter
+        \else
+            \thechapter
+        \fi
+        \ --\ #1%
+    }{}%
+}
+
+\makeatother
+
+
+% ============================================================
+% CABEÇALHO
+% ============================================================
+
+\fancyhead[L]{%
+    \sffamily
+    \color{azulescuro}
+    \fontsize{9}{11}\selectfont
+    \nouppercase{\leftmark}
+}
+
+
+% ============================================================
+% LINHA DO CABEÇALHO
+% ============================================================
+
+\renewcommand{\headrulewidth}{0.5pt}
+
+
+% ============================================================
+% RODAPÉ
+% ============================================================
+
+\fancyfoot[C]{%
+    \sffamily
+    \fontsize{9}{11}\selectfont
+    \thepage
+}
+
+
+% ============================================================
+% ALTURA DO CABEÇALHO
+% ============================================================
+
+\setlength{\headheight}{14pt}
+
+
+% ============================================================
+% ESTILO DAS PÁGINAS DE ABERTURA
+% ============================================================
+
+% O abntex2 utiliza o estilo "plain" nas páginas iniciais
+% dos capítulos. Aqui fazemos esse estilo possuir exatamente
+% o mesmo cabeçalho e rodapé das demais páginas.
+
+\fancypagestyle{plain}{%
+    
+    \fancyhf{}
+
+    % Cabeçalho
+    \fancyhead[L]{%
+        \sffamily
+        \color{azulescuro}
+        \fontsize{9}{11}\selectfont
+        \nouppercase{\leftmark}
+    }
+
+    % Linha do cabeçalho
+    \renewcommand{\headrulewidth}{0.5pt}
+
+    % Número da página
+    \fancyfoot[C]{%
+        \sffamily
+        \fontsize{9}{11}\selectfont
+        \thepage
+    }
+}
+
+\aliaspagestyle{chapter}{plain}
+
+
+% ============================================================
+% ESTILO PARA ELEMENTOS PRÉ-TEXTUAIS
+% ============================================================
+
+\fancypagestyle{pretextual}{%
+
+    \fancyhf{}
+
+    % Cabeçalho
+    \fancyhead[L]{%
+        \sffamily
+        \color{azulescuro}
+        \fontsize{9}{11}\selectfont
+        \nouppercase{\leftmark}
+    }
+
+    % Linha do cabeçalho
+    \renewcommand{\headrulewidth}{0.5pt}
+
+    % Numeração romana
+    \fancyfoot[C]{%
+        \sffamily
+        \fontsize{9}{11}\selectfont
+        \thepage
+    }
+}
+
+
+% ============================================================
+% DOCUMENTO
+% ============================================================
+
+\begin{document}
+
+\selectlanguage{brazilian}
+
+\frenchspacing
+
+
+% ============================================================
+% ELEMENTOS PRÉ-TEXTUAIS
+% ============================================================
+
+\pretextual
+
+\pagestyle{pretextual}
+
+
+% ------------------------------------------------------------
+% Numeração romana nos elementos pré-textuais
+% ------------------------------------------------------------
+
+\pagenumbering{roman}
+
+
+% ------------------------------------------------------------
+% Capa
+% ------------------------------------------------------------
+
+\imprimircapa
+
+\cleardoublepage
+
+
+
+% ============================================================
+% LISTA DE FIGURAS
+% ============================================================
+
+\markboth{LISTA DE FIGURAS}{LISTA DE FIGURAS}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+
+\listoffigures*
+
+\cleardoublepage
+
+
+% ============================================================
+% LISTA DE TABELAS
+% ============================================================
+
+\markboth{LISTA DE TABELAS}{LISTA DE TABELAS}
+
+\pdfbookmark[0]{\listtablename}{lot}
+
+\listoftables*
+
+\cleardoublepage
+
+
+% ============================================================
+% SUMÁRIO
+% ============================================================
+
+\markboth{SUMÁRIO}{SUMÁRIO}
+
+\pdfbookmark[0]{\contentsname}{toc}
+
+\tableofcontents*
+
+\cleardoublepage
+
+
+% ============================================================
+% ELEMENTOS TEXTUAIS
+% ============================================================
+
+\textual
+
+
+% ------------------------------------------------------------
+% Numeração arábica a partir do primeiro capítulo
+% ------------------------------------------------------------
+
+\pagenumbering{arabic}
+
+\setcounter{page}{1}
+
+
+% ------------------------------------------------------------
+% Estilo de página dos elementos textuais
+% ------------------------------------------------------------
+
+\pagestyle{fancy}
+
+
+% ============================================================
+% Projeto
+% ============================================================
+
+\input{00-Projeto}
+
+
+% ============================================================
+% CAPÍTULO 1 — INTRODUÇÃO
+% ============================================================
+
+\input{01-Introducao}
+
+
+% ============================================================
+% CAPÍTULO 2 — DESCRIÇÃO DOS DADOS
+% ============================================================
+
+\input{02-Fontes-e-Dados}
+
+
+% ============================================================
+% CAPÍTULO 3 — ANÁLISE EXPLORATÓRIA
+% ============================================================
+
+\input{03-Tratamento-e-Auditoria}
+
+
+% ============================================================
+% CAPÍTULO 4 — FUNDAMENTAÇÃO ESTATÍSTICA
+% ============================================================
+
+\input{04-Base-Consolidada}
+
+
+% ============================================================
+% CAPÍTULO 5 — MODELO DE REGRESSÃO
+% ============================================================
+
+%\input{05-Analise-Descritiva}
+
+
+% ============================================================
+% CAPÍTULO 6 — Modelagem
+% ============================================================
+
+\input{06-Modelagem}
+
+
+% ============================================================
+% CAPÍTULO 7 — DIAGNÓSTICO DO MODELO
+% ============================================================
+
+\input{07-Diagnostico-Modelo}
+
+
+% ============================================================
+% CAPÍTULO 8 — RESULTADOS
+% ============================================================
+
+\input{08-Resultados}
+
+
+% ============================================================
+% CAPÍTULO 9 — CONCLUSÃO
+% ============================================================
+
+\input{10-Apendice-Codigos-R}
+
+
+% ============================================================
+% Tabelas e figuras adicionais relevantes
+% ============================================================
+
+%\input{00-Tabela}
+
+% ============================================================
+% ELEMENTOS PÓS-TEXTUAIS
+% ============================================================
+
+\postextual
+
+
+% ============================================================
+% REFERÊNCIAS
+% ============================================================
+
+============================================================
+% REFERÊNCIAS FINAIS — PROJETO PNAD CONTÍNUA / MLG
+%
+% Este arquivo é um fragmento para ser chamado pelo 00-Main.tex.
+% O projeto já utiliza abntex2cite com estilo alfabético.
+%
+% INTEGRAÇÃO:
+% 1. Acrescente as entradas do arquivo referencias-PNAD-adicionais.bib
+%    ao arquivo original reference.bib (não substitua o original).
+% 2. No 00-Main.tex, mantenha \postextual e substitua a linha
+%    \bibliography{reference} por \input{Referencias-Finais}.
+% 3. Não carregue este arquivo se a bibliografia já estiver sendo
+%    chamada em outro ponto, para evitar uma lista duplicada.
+% ============================================================
+
+% Inclui as referências metodológicas e documentais deste estudo.
+% O uso de \nocite permite que apareçam mesmo antes de inserir
+% as chamadas autor-data correspondentes no corpo do texto.
+\nocite{IBGE_PNADC_2025}
+\nocite{Decreto11864_2023}
+\nocite{MP1172_2023}
+\nocite{Decreto12342_2024}
+\nocite{Lumley2010ComplexSurveys}
+\nocite{LumleyScott2017}
+\nocite{McCullaghNelder1989}
+\nocite{HosmerLemeshowSturdivant2013}
+\nocite{RsurveyPackage}
+\nocite{rousseeuw1993alternatives}
+
+% Gera a lista conforme o estilo bibliográfico já definido no projeto.
+
+\bibliography{reference}
+
+
+% ============================================================
+% FIM DO DOCUMENTO
+% ============================================================
+
+\end{document}
