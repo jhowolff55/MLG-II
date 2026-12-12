@@ -57,3 +57,114 @@ A estrutura modular permite que cada etapa do projeto seja desenvolvida, revisad
 O versionamento utilizando Git possibilita acompanhar o histórico de alterações, preservar a evolução dos arquivos-fonte e facilitar a colaboração e a rastreabilidade do desenvolvimento.
 
 Os arquivos-fonte constituem a base principal do projeto, enquanto os arquivos auxiliares e o documento PDF representam os artefatos gerados durante o processo de compilação.
+5. Códigos e Desenvolvimento em R
+
+O desenvolvimento computacional do projeto foi realizado utilizando a linguagem R, contemplando as etapas de preparação dos dados, construção das bases analíticas, exploração estatística, estimação dos modelos e avaliação dos resultados.
+
+Para manter a organização do repositório principal, os códigos-fonte foram agrupados e disponibilizados em um arquivo compactado (Codigos-R.zip), localizado no diretório Codigos-R/.
+
+5.1. Estrutura metodológica do desenvolvimento
+
+O desenvolvimento foi organizado em etapas sequenciais, seguindo o fluxo metodológico da análise estatística:
+
+Etapa 1 – Obtenção e preparação dos dados
+
+Identificação e utilização das fontes de dados da PNAD Contínua.
+
+Importação dos conjuntos de dados para o ambiente R.
+
+Seleção das variáveis relevantes para os objetivos da pesquisa.
+
+Verificação da consistência e estrutura dos dados.
+
+Etapa 2 – Tratamento e auditoria
+
+Tratamento de valores ausentes e inconsistências.
+
+Adequação dos tipos e formatos das variáveis.
+
+Preparação das variáveis categóricas e quantitativas.
+
+Verificação da integridade das informações utilizadas nas análises.
+
+Etapa 3 – Construção da base consolidada
+
+Integração e organização das informações necessárias.
+
+Definição das variáveis utilizadas em cada eixo analítico.
+
+Estruturação das bases destinadas à modelagem da informalidade e da renda.
+
+Etapa 4 – Análise exploratória e modelagem estatística
+
+Foram desenvolvidas duas abordagens distintas, respeitando as características das variáveis resposta e as respectivas distribuições probabilísticas.
+
+Modelo de Informalidade: aplicação da regressão logística, considerando a natureza binária da variável resposta e a utilização da função de ligação logit.
+
+Modelo de Renda: aplicação da regressão Gamma, considerando a natureza positiva e contínua da variável resposta e a especificação da função de ligação adotada no modelo.
+
+Etapa 5 – Diagnóstico e avaliação dos modelos
+
+Avaliação da significância estatística dos parâmetros.
+
+Análise de estimativas e interpretação dos coeficientes.
+
+Avaliação da deviance e dos critérios de informação, incluindo AIC.
+
+Análise de resíduos e identificação de possíveis inadequações.
+
+Verificação dos pressupostos e da qualidade de ajuste dos modelos.
+
+Etapa 6 – Consolidação dos resultados
+
+Organização das estimativas e medidas de desempenho.
+
+Geração de tabelas e representações gráficas.
+
+Interpretação dos resultados à luz dos objetivos da pesquisa.
+
+Integração dos resultados computacionais à documentação final em LaTeX.
+
+5.2. Organização e reprodutibilidade
+
+A disponibilização dos códigos em arquivo compactado permite preservar os scripts utilizados no desenvolvimento computacional sem sobrecarregar a estrutura principal do repositório.
+
+A separação entre os códigos-fonte em R e a documentação em LaTeX também permite distinguir a implementação computacional da apresentação metodológica e dos resultados.
+
+O desenvolvimento foi estruturado de maneira a manter a rastreabilidade das etapas analíticas, possibilitando a consulta aos procedimentos adotados e a reprodução das análises, desde que disponíveis os dados de entrada e as dependências necessárias.
+
+5.3. Relação entre implementação e documentação
+
+Os códigos em R constituem a implementação computacional das etapas descritas nos capítulos do documento principal:
+
+Documentação
+
+Implementação
+
+Fontes e Dados
+
+Importação e identificação das bases da PNAD Contínua.
+
+Tratamento e Auditoria
+
+Preparação, limpeza e validação dos dados.
+
+Base Consolidada
+
+Construção das bases analíticas.
+
+Modelagem
+
+Estimação dos modelos Logístico e Gamma.
+
+Diagnóstico do Modelo
+
+Avaliação estatística e análise dos resíduos.
+
+Resultados
+
+Consolidação, visualização e interpretação dos resultados.
+
+Apêndice de Códigos R
+
+Referência e documentação da implementação computacional.
