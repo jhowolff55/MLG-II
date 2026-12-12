@@ -1,170 +1,232 @@
-# Estrutura do Projeto
+# Projeto de Modelos Lineares Generalizados (MLG)
 
-O projeto está organizado em uma estrutura modular, desenvolvida em LaTeX, com o objetivo de facilitar a manutenção, a organização dos conteúdos, a rastreabilidade das alterações e a reprodutibilidade do trabalho.
+## 1. Apresentação
 
-A organização separa os arquivos-fonte de cada etapa do projeto, os recursos gráficos, as tabelas, os resultados e os arquivos auxiliares gerados durante a compilação.
+Este repositório reúne os arquivos, códigos-fonte, recursos gráficos e resultados desenvolvidos no âmbito do projeto de Modelos Lineares Generalizados (MLG).
 
-## 1. Organização dos diretórios
+O trabalho contempla o desenvolvimento de uma análise estatística estruturada, abrangendo desde a identificação e preparação das fontes de dados até a especificação, estimação, avaliação e interpretação dos modelos estatísticos.
 
-| Diretório | Descrição |
+A implementação computacional foi realizada em **R**, enquanto a documentação técnica e a apresentação dos resultados foram desenvolvidas em **LaTeX**, adotando uma arquitetura modular que permite separar as etapas analíticas da documentação científica.
+
+O projeto foi organizado com foco em:
+
+- Organização e modularização dos arquivos;
+- Rastreabilidade dos procedimentos analíticos;
+- Consistência entre implementação computacional e documentação;
+- Reprodutibilidade das análises;
+- Versionamento e preservação do histórico de desenvolvimento.
+
+---
+
+## 2. Arquitetura e organização do repositório
+
+A estrutura do projeto foi organizada em três componentes principais:
+
+1. **Documentação científica:** arquivos-fonte em LaTeX, responsáveis pela estruturação do trabalho e apresentação dos procedimentos metodológicos.
+2. **Implementação computacional:** scripts desenvolvidos em R, responsáveis pelo processamento dos dados, análises estatísticas e estimação dos modelos.
+3. **Recursos e resultados:** diretórios destinados ao armazenamento de imagens, tabelas, figuras e resultados produzidos durante o desenvolvimento.
+
+### 2.1. Estrutura de diretórios e arquivos
+
+A organização geral do repositório está representada a seguir:
+
+```text
+Projeto-MLG/
+│
+├── Imagens/
+│
+├── Tabelas/
+│
+├── figuras/
+│
+├── resultados/
+│
+├── Codigos-R/
+│   └── Codigos-R.zip
+│
+├── 00-Main.tex
+├── 00-Projeto.tex
+├── 00-Tabela.tex
+│
+├── 01-Introducao.tex
+├── 02-Fontes-e-Dados.tex
+├── 03-Tratamento-e-Auditoria.tex
+├── 04-Base-Consolidada.tex
+├── 06-Modelagem.tex
+├── 07-Diagnostico-Modelo.tex
+├── 08-Resultados.tex
+├── 10-Apendice-Codigos-R.tex
+│
+├── README.md
+│
+└── 00-Main.pdf
+    [Arquivos auxiliares de compilação]
+```
+
+### 2.2. Diretórios de recursos
+
+| Diretório | Finalidade |
 |---|---|
-| `Imagens/` | Armazena imagens utilizadas na composição e documentação do projeto. |
-| `Tabelas/` | Reúne arquivos e recursos utilizados na elaboração das tabelas. |
-| `figuras/` | Contém gráficos, figuras e demais elementos visuais do trabalho. |
-| `resultados/` | Armazena os resultados produzidos durante as etapas de análise e modelagem. |
+| `Imagens/` | Armazenamento de imagens utilizadas na composição e contextualização do documento. |
+| `Tabelas/` | Organização dos recursos e arquivos relacionados à elaboração das tabelas. |
+| `figuras/` | Armazenamento de gráficos, representações estatísticas e demais elementos visuais. |
+| `resultados/` | Organização dos resultados gerados durante as etapas de processamento e análise. |
+| `Codigos-R/` | Armazenamento da implementação computacional em R, disponibilizada em arquivo compactado. |
 
-## 2. Arquivos-fonte do projeto
+---
 
-Os arquivos `.tex` estão divididos em módulos independentes, permitindo a organização e o desenvolvimento de cada etapa do trabalho.
+## 3. Documentação e estrutura em LaTeX
 
-| Arquivo | Descrição |
+A documentação foi desenvolvida utilizando uma estrutura modular em LaTeX. O arquivo `00-Main.tex` atua como ponto central de integração, reunindo os diferentes módulos que compõem o documento.
+
+Essa abordagem permite desenvolver, revisar e atualizar cada seção independentemente, sem comprometer a organização geral do trabalho.
+
+### 3.1. Organização dos módulos
+
+| Arquivo | Conteúdo e responsabilidade |
 |---|---|
-| `00-Main.tex` | Documento principal, responsável por integrar os módulos e controlar a compilação do projeto. |
+| `00-Main.tex` | Arquivo principal, responsável pela integração dos módulos e compilação do documento. |
 | `00-Projeto.tex` | Apresentação e contextualização geral do projeto. |
-| `00-Tabela.tex` | Estrutura de organização das tabelas. |
-| `01-Introducao.tex` | Introdução e contextualização do trabalho. |
-| `02-Fontes-e-Dados.tex` | Descrição das fontes de informação e dos conjuntos de dados utilizados. |
-| `03-Tratamento-e-Auditoria.tex` | Documentação dos procedimentos de tratamento dos dados e auditoria. |
-| `04-Base-Consolidada.tex` | Apresentação da base de dados consolidada. |
-| `06-Modelagem.tex` | Desenvolvimento dos procedimentos de modelagem. |
-| `07-Diagnostico-Modelo.tex` | Avaliação e diagnóstico dos modelos desenvolvidos. |
-| `08-Resultados.tex` | Apresentação e discussão dos resultados obtidos. |
-| `10-Apendice-Codigos-R.tex` | Apêndice destinado à documentação e apresentação dos códigos desenvolvidos em R. |
-| `README.md` | Documento de apresentação do repositório, contendo informações sobre sua estrutura e organização. |
+| `00-Tabela.tex` | Organização e estruturação dos elementos tabulares. |
+| `01-Introducao.tex` | Introdução, contextualização e apresentação dos objetivos do trabalho. |
+| `02-Fontes-e-Dados.tex` | Descrição das fontes de informação e dos dados utilizados na pesquisa. |
+| `03-Tratamento-e-Auditoria.tex` | Documentação dos procedimentos de tratamento, validação e auditoria dos dados. |
+| `04-Base-Consolidada.tex` | Apresentação da estrutura e composição da base de dados consolidada. |
+| `06-Modelagem.tex` | Fundamentação e desenvolvimento das especificações dos modelos estatísticos. |
+| `07-Diagnostico-Modelo.tex` | Procedimentos de avaliação, diagnóstico e verificação da adequação dos modelos. |
+| `08-Resultados.tex` | Apresentação, análise e interpretação dos resultados obtidos. |
+| `10-Apendice-Codigos-R.tex` | Apêndice destinado à documentação dos procedimentos computacionais e códigos em R. |
 
-## 3. Arquivos de compilação e documentação
+A numeração dos arquivos acompanha a organização temática e a estrutura do documento, permitindo identificar a sequência de desenvolvimento e localizar rapidamente cada etapa.
 
-Durante a compilação do documento em LaTeX, são gerados automaticamente arquivos auxiliares utilizados pelo mecanismo de compilação.
+---
 
-Entre as extensões presentes no repositório, destacam-se:
+## 4. Implementação computacional em R
 
-- `.aux`: informações auxiliares, referências cruzadas e estrutura do documento.
-- `.bbl` e `.blg`: arquivos relacionados ao processamento das referências bibliográficas.
-- `.fdb_latexmk` e `.fls`: controle de dependências e arquivos utilizados na compilação.
-- `.lof`: lista de figuras.
-- `.lot`: lista de tabelas.
-- `.log`: registro de mensagens, avisos e erros da compilação.
-- `.synctex.gz`: informações de sincronização entre o código-fonte e o documento PDF.
-- `.toc`: estrutura e conteúdo do sumário.
-- `.pdf`: documento final gerado após a compilação.
+A implementação estatística foi desenvolvida em R, contemplando as operações necessárias para a preparação das bases analíticas, exploração dos dados, especificação dos modelos, estimação dos parâmetros e avaliação dos resultados.
 
-Também podem ser encontrados arquivos temporários gerados por diferentes processos de compilação, como arquivos `.fls` identificados pelo prefixo `pdflatex`.
+Para preservar a organização do repositório principal, os códigos-fonte foram agrupados no diretório `Codigos-R/` e disponibilizados por meio do arquivo compactado `Codigos-R.zip`.
 
-## 4. Organização e versionamento
+A implementação computacional está relacionada às etapas metodológicas documentadas no trabalho, mantendo a correspondência entre os procedimentos executados e os respectivos capítulos da documentação.
 
-A estrutura modular permite que cada etapa do projeto seja desenvolvida, revisada e atualizada individualmente, mantendo a integração por meio do documento principal.
+### 4.1. Fluxo de desenvolvimento analítico
 
-O versionamento utilizando Git possibilita acompanhar o histórico de alterações, preservar a evolução dos arquivos-fonte e facilitar a colaboração e a rastreabilidade do desenvolvimento.
+O desenvolvimento computacional segue uma sequência lógica de processamento e análise:
 
-Os arquivos-fonte constituem a base principal do projeto, enquanto os arquivos auxiliares e o documento PDF representam os artefatos gerados durante o processo de compilação.
-5. Códigos e Desenvolvimento em R
+**01. Obtenção e preparação dos dados**
 
-O desenvolvimento computacional do projeto foi realizado utilizando a linguagem R, contemplando as etapas de preparação dos dados, construção das bases analíticas, exploração estatística, estimação dos modelos e avaliação dos resultados.
+- Identificação das fontes de dados utilizadas;
+- Importação e estruturação dos conjuntos de dados;
+- Seleção das variáveis relevantes para a pesquisa;
+- Verificação inicial da consistência das informações.
 
-Para manter a organização do repositório principal, os códigos-fonte foram agrupados e disponibilizados em um arquivo compactado (Codigos-R.zip), localizado no diretório Codigos-R/.
+**02. Tratamento e auditoria**
 
-5.1. Estrutura metodológica do desenvolvimento
+- Identificação e tratamento de inconsistências;
+- Verificação de valores ausentes;
+- Adequação dos formatos e tipos das variáveis;
+- Preparação das variáveis para utilização nos modelos;
+- Verificação da integridade das informações.
 
-O desenvolvimento foi organizado em etapas sequenciais, seguindo o fluxo metodológico da análise estatística:
+**03. Consolidação da base analítica**
 
-Etapa 1 – Obtenção e preparação dos dados
+- Organização e integração das informações;
+- Definição das variáveis explicativas e respostas;
+- Estruturação das bases utilizadas nas análises;
+- Preparação dos conjuntos de dados destinados à modelagem.
 
-Identificação e utilização das fontes de dados da PNAD Contínua.
+**04. Especificação e estimação dos modelos**
 
-Importação dos conjuntos de dados para o ambiente R.
+Foram desenvolvidas duas abordagens de modelagem, considerando as características das respectivas variáveis resposta:
 
-Seleção das variáveis relevantes para os objetivos da pesquisa.
+- **Regressão Logística:** utilizada na análise da informalidade, considerando a natureza binária da variável resposta e a função de ligação logit.
+- **Regressão Gamma:** utilizada na análise da renda, considerando a natureza positiva e contínua da variável resposta e a especificação da função de ligação adotada.
 
-Verificação da consistência e estrutura dos dados.
+**05. Diagnóstico e avaliação estatística**
 
-Etapa 2 – Tratamento e auditoria
+- Avaliação da significância dos parâmetros;
+- Interpretação dos coeficientes estimados;
+- Análise da deviance e dos critérios de informação;
+- Avaliação do AIC;
+- Análise dos resíduos;
+- Verificação da adequação e qualidade de ajuste dos modelos.
 
-Tratamento de valores ausentes e inconsistências.
+**06. Consolidação e apresentação dos resultados**
 
-Adequação dos tipos e formatos das variáveis.
+- Organização das estimativas e medidas estatísticas;
+- Elaboração de tabelas e gráficos;
+- Interpretação dos resultados;
+- Integração dos resultados à documentação desenvolvida em LaTeX.
 
-Preparação das variáveis categóricas e quantitativas.
+---
 
-Verificação da integridade das informações utilizadas nas análises.
+## 5. Integração entre implementação e documentação
 
-Etapa 3 – Construção da base consolidada
+Um dos princípios de organização do projeto é manter a correspondência entre a execução computacional em R e a documentação metodológica em LaTeX.
 
-Integração e organização das informações necessárias.
+Dessa forma, cada etapa do desenvolvimento possui uma representação documental correspondente.
 
-Definição das variáveis utilizadas em cada eixo analítico.
+| Módulo documental | Etapa computacional correspondente |
+|---|---|
+| Fontes e Dados | Identificação, importação e preparação das fontes de dados. |
+| Tratamento e Auditoria | Limpeza, transformação e validação das informações. |
+| Base Consolidada | Construção e organização das bases analíticas. |
+| Modelagem | Especificação e estimação dos modelos Logístico e Gamma. |
+| Diagnóstico do Modelo | Avaliação estatística, análise de resíduos e qualidade de ajuste. |
+| Resultados | Consolidação, visualização e interpretação das estimativas. |
+| Apêndice de Códigos R | Documentação e referência à implementação computacional. |
 
-Estruturação das bases destinadas à modelagem da informalidade e da renda.
+Essa integração permite acompanhar a trajetória analítica desde os dados originais até os resultados apresentados no documento final.
 
-Etapa 4 – Análise exploratória e modelagem estatística
+---
 
-Foram desenvolvidas duas abordagens distintas, respeitando as características das variáveis resposta e as respectivas distribuições probabilísticas.
+## 6. Compilação e arquivos auxiliares
 
-Modelo de Informalidade: aplicação da regressão logística, considerando a natureza binária da variável resposta e a utilização da função de ligação logit.
+O documento principal é compilado a partir do arquivo `00-Main.tex`, que integra os módulos e os recursos necessários para a geração do PDF final.
 
-Modelo de Renda: aplicação da regressão Gamma, considerando a natureza positiva e contínua da variável resposta e a especificação da função de ligação adotada no modelo.
+Durante esse processo, o LaTeX gera arquivos auxiliares utilizados no gerenciamento de referências, sumários, listas, dependências e informações de compilação.
 
-Etapa 5 – Diagnóstico e avaliação dos modelos
+Entre os principais formatos presentes no repositório estão:
 
-Avaliação da significância estatística dos parâmetros.
+| Extensão | Finalidade |
+|---|---|
+| `.aux` | Armazenamento de informações auxiliares e referências cruzadas. |
+| `.bbl` / `.blg` | Processamento e registro das referências bibliográficas. |
+| `.fdb_latexmk` / `.fls` | Controle de dependências e arquivos envolvidos na compilação. |
+| `.lof` | Geração da lista de figuras. |
+| `.lot` | Geração da lista de tabelas. |
+| `.log` | Registro de mensagens, avisos e erros de compilação. |
+| `.synctex.gz` | Sincronização entre o código-fonte e o documento compilado. |
+| `.toc` | Estrutura e informações do sumário. |
+| `.pdf` | Documento final resultante da compilação. |
 
-Análise de estimativas e interpretação dos coeficientes.
+Também podem ser encontrados arquivos temporários associados às diferentes execuções do compilador, como os arquivos `.fls` identificados pelo prefixo `pdflatex`.
 
-Avaliação da deviance e dos critérios de informação, incluindo AIC.
+Esses arquivos são artefatos técnicos do processo de compilação e não representam módulos independentes do desenvolvimento analítico.
 
-Análise de resíduos e identificação de possíveis inadequações.
+---
 
-Verificação dos pressupostos e da qualidade de ajuste dos modelos.
+## 7. Versionamento e reprodutibilidade
 
-Etapa 6 – Consolidação dos resultados
+O controle de versão é realizado por meio do Git, permitindo preservar o histórico de desenvolvimento, acompanhar modificações e manter a integridade dos arquivos que compõem o projeto.
 
-Organização das estimativas e medidas de desempenho.
+A organização modular facilita a identificação das alterações realizadas tanto na documentação quanto nos recursos utilizados na análise.
 
-Geração de tabelas e representações gráficas.
+A disponibilização dos códigos em R, associada à documentação metodológica e aos resultados, contribui para a transparência dos procedimentos adotados e possibilita a reprodução das análises, desde que estejam disponíveis os dados de entrada, os pacotes e as dependências necessárias.
 
-Interpretação dos resultados à luz dos objetivos da pesquisa.
+A estrutura adotada busca manter uma separação clara entre:
 
-Integração dos resultados computacionais à documentação final em LaTeX.
+- **Arquivos-fonte:** documentos LaTeX e códigos computacionais;
+- **Recursos de apoio:** imagens, tabelas e figuras;
+- **Resultados:** produtos das etapas de processamento e modelagem;
+- **Artefatos de compilação:** arquivos auxiliares e documento PDF.
 
-5.2. Organização e reprodutibilidade
+---
 
-A disponibilização dos códigos em arquivo compactado permite preservar os scripts utilizados no desenvolvimento computacional sem sobrecarregar a estrutura principal do repositório.
+## 8. Considerações finais
 
-A separação entre os códigos-fonte em R e a documentação em LaTeX também permite distinguir a implementação computacional da apresentação metodológica e dos resultados.
+A estrutura do repositório foi concebida para documentar e preservar o desenvolvimento integral do projeto de Modelos Lineares Generalizados, contemplando tanto a implementação estatística quanto a fundamentação metodológica e a apresentação dos resultados.
 
-O desenvolvimento foi estruturado de maneira a manter a rastreabilidade das etapas analíticas, possibilitando a consulta aos procedimentos adotados e a reprodução das análises, desde que disponíveis os dados de entrada e as dependências necessárias.
+A separação entre os códigos computacionais, os módulos documentais e os recursos de apoio proporciona maior organização, facilita a manutenção e favorece a rastreabilidade das etapas desenvolvidas.
 
-5.3. Relação entre implementação e documentação
-
-Os códigos em R constituem a implementação computacional das etapas descritas nos capítulos do documento principal:
-
-Documentação
-
-Implementação
-
-Fontes e Dados
-
-Importação e identificação das bases da PNAD Contínua.
-
-Tratamento e Auditoria
-
-Preparação, limpeza e validação dos dados.
-
-Base Consolidada
-
-Construção das bases analíticas.
-
-Modelagem
-
-Estimação dos modelos Logístico e Gamma.
-
-Diagnóstico do Modelo
-
-Avaliação estatística e análise dos resíduos.
-
-Resultados
-
-Consolidação, visualização e interpretação dos resultados.
-
-Apêndice de Códigos R
-
-Referência e documentação da implementação computacional.
+Com essa arquitetura, o repositório constitui um registro estruturado do processo de desenvolvimento, permitindo consultar os procedimentos adotados, compreender a construção dos modelos e acompanhar a evolução do trabalho.
